@@ -2,12 +2,14 @@
   "environment": {
     "package": "tracegrove@0.8.0",
     "baselineCommit": "b9a67774564c9cec273b092a00fb2393bdb68ff8",
-    "distJavaScriptSha256": "39b61fc2e714648d33f1269465cd69f2c29a07f3cec476616a732c7cf35d88b4",
+    "distJavaScriptSha256": "bdf600ce6f990cad9140eda0995d112a3f7674b9900aa652d517833c0d4faa3f",
     "node": "22.22.2",
     "playwright": "1.64.1",
     "chromium": "156.0.8078.79 (Debian headless shell)",
     "ffmpeg": "7.1.5",
-    "concurrency": 3,
+    "concurrency": 2,
+    "baselineConcurrency": 3,
+    "packageIntegrity": "sha512-r7Z63ob8cr8XBLZgo5DCoDDw3FpE6DTn/p1nZc2EtOgan2r/Ru9yWli3EBxq7KB+HWmop2oJsc8qnWwOU3tEDw==",
     "timing": "Elapsed seconds from pinned checkout ready through init, healthy test and verification, page substitution, failing test and verification. Excludes checkout, installing tools and worker queue time."
   },
   "summary": {
@@ -16,9 +18,9 @@
     "candidatePassed": 21,
     "wrongPagesCaught": 21,
     "newlyPassing": 9,
-    "newlyPassingMedianSecondsToVerifiedWrongPage": 20.176,
-    "firstAttemptWrongPagesCaught": 20,
-    "serialReplays": 1,
+    "newlyPassingMedianSecondsToVerifiedWrongPage": 12.898,
+    "firstAttemptWrongPagesCaught": 21,
+    "serialReplays": 0,
     "configuredAfterUpstreamBuildPassed": 4
   },
   "repositories": {
@@ -28,10 +30,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Spectrum - The No Hassle jQuery Colorpicker",
-      "healthyManifest": "08d00177378b911ddfa6e507403b58e2a5ebc8b2e895b3f7c0b385681a4cf9f9",
-      "wrongPageManifest": "7611e7971dc9fa512259799c2de32dec4953a127b9793ac05c7ba3f40bcc3ea6",
-      "secondsToVerifiedHealthy": 12.05,
-      "secondsToVerifiedWrongPage": 23.087
+      "healthyManifest": "64fba6092ab8f5931c6b49da99cbb02c70a5820e2c8c785acec4a5a3474b01b9",
+      "wrongPageManifest": "2c0717bb69e6fbc55c70f5170e5dc23ff4c174bc36c2ccb5a1eb0e61cbefc26f",
+      "secondsToVerifiedHealthy": 3.997,
+      "secondsToVerifiedWrongPage": 11.95
     },
     "bigskysoftware/htmx": {
       "upstreamCommit": "51c3e67bcedc5568b2a968b079888f13aedf4eb7",
@@ -39,10 +41,10 @@
       "baseline": "infrastructure_failed",
       "candidate": "passed",
       "expectedTitle": "Aborting Request Event Test",
-      "healthyManifest": "1b229bc0f7e83746069f11f476c1c9cad7f96704d0e1930dc02103db72c0df71",
-      "wrongPageManifest": "c0067c037589de483f67d9ea778386d2f8a1fede9c3ac2efeda6be2c0a379536",
-      "secondsToVerifiedHealthy": 7.707,
-      "secondsToVerifiedWrongPage": 20.176
+      "healthyManifest": "38c69104f072246ab7b064ca04279ab28d2c49b2f6e0ae73a6d1b87dce7d6644",
+      "wrongPageManifest": "470567ebee2774ebc62c41822c139b60975796ed0631c0bcfe0530cd8b3cb058",
+      "secondsToVerifiedHealthy": 4.177,
+      "secondsToVerifiedWrongPage": 12.798
     },
     "CodeSeven/toastr": {
       "upstreamCommit": "50092cc604850a16c985520b63df184d3e0b4086",
@@ -50,10 +52,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "toastr examples",
-      "healthyManifest": "1c884cbd3303178c37aeb132c534de5ff77144178dedf08059d6053ca4d6bdb7",
-      "wrongPageManifest": "9322e6a156852df8ad3606ab28338007e06f01f6c40785ea6d8a06166bffc0d0",
-      "secondsToVerifiedHealthy": 7.49,
-      "secondsToVerifiedWrongPage": 21.202
+      "healthyManifest": "22590c5b9cdbc0563fd75b1b26133f2f9490788c2b27c4492b2b3d2e853d6dff",
+      "wrongPageManifest": "07e79fe411b7e718a8811ddff42cff28285a5e8930e2a86394cb3fdd198ad9e5",
+      "secondsToVerifiedHealthy": 4.727,
+      "secondsToVerifiedWrongPage": 12.493
     },
     "doublespeakgames/adarkroom": {
       "upstreamCommit": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
@@ -61,10 +63,10 @@
       "baseline": "blocked",
       "candidate": "passed",
       "expectedTitle": "A Dark Room",
-      "healthyManifest": "d85292f5a21f9c0555677edfdb995dee015202ed2123fadefce5289f2a8bb10f",
-      "wrongPageManifest": "77aeb0add4a2741ce587fd0e692e68a0be28a518b006fd4d9ff8e7d99d73dfa1",
-      "secondsToVerifiedHealthy": 9.312,
-      "secondsToVerifiedWrongPage": 22.091
+      "healthyManifest": "e6ddeb970cfbcbd81aab337fa5d0b7bc158ced9095c4dc8f989d8c58eea16d6d",
+      "wrongPageManifest": "9b2235639e1fd5d7b083e586862b9368f914a7512785df403aa56836f9b2727d",
+      "secondsToVerifiedHealthy": 4.671,
+      "secondsToVerifiedWrongPage": 13.827
     },
     "fengyuanchen/viewerjs": {
       "upstreamCommit": "b6ddf87b94b9e466409aa955e2991f99a84c5d7c",
@@ -72,10 +74,10 @@
       "baseline": "blocked",
       "candidate": "passed",
       "expectedTitle": "Viewer.js",
-      "healthyManifest": "029e2ab1221744a6b81942eed49c88f13f9b8161170ee2d02d0d9575c87d4d07",
-      "wrongPageManifest": "0e508755bd569942e00f0bc5828812f6bd99c0e2bc6e1e19f668fc3b3759ab7a",
-      "secondsToVerifiedHealthy": 6.889,
-      "secondsToVerifiedWrongPage": 18.726
+      "healthyManifest": "3a7503730a1f6d3c26fb33b9fece48760fa0b01242fbbe04107f91845b333e64",
+      "wrongPageManifest": "5efd8764df070adfd209aaecb1edcac1ae32b3f74a4aacfdc7313d7be2e4ae4c",
+      "secondsToVerifiedHealthy": 4.263,
+      "secondsToVerifiedWrongPage": 12.898
     },
     "gabrielecirulli/2048": {
       "upstreamCommit": "478b6ec346e3787f589e4af751378d06ded4cbbc",
@@ -83,10 +85,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "2048",
-      "healthyManifest": "3a1c9feee99338d2477169a917675bfeca241d97d26927db26580d4e4375aa76",
-      "wrongPageManifest": "e591f1ee1d200cc4970da1d55db7151bfd8cc20dd57d6fd9dd6c0a7bf75ef5df",
-      "secondsToVerifiedHealthy": 9.675,
-      "secondsToVerifiedWrongPage": 20.976
+      "healthyManifest": "a9cc1e39d6d48f70a7b4c6e9eefa9265162753043363b0da1b44b235ad2e7bf0",
+      "wrongPageManifest": "19048b583d0a28c13d42fc4bfd47026b55dbcaa1f907e6203603174130f40b4d",
+      "secondsToVerifiedHealthy": 4.73,
+      "secondsToVerifiedWrongPage": 13.294
     },
     "hextris/hextris": {
       "upstreamCommit": "3f4847dc8fd7dab3d1c87e6324b9159d92fbd396",
@@ -94,10 +96,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Hextris",
-      "healthyManifest": "88052188780dfdabedf8222c86c30726761dfcb108d8735aa9d51fc0aa30976c",
-      "wrongPageManifest": "dfe08e4a414e9bb228e13f1d318f9f1dff064b2688bfb3e3daf5d6b1ce1e25d9",
-      "secondsToVerifiedHealthy": 10.127,
-      "secondsToVerifiedWrongPage": 23.101
+      "healthyManifest": "a3f1436ebacf65abe60ff97eb35f6063e3d9d7816893f73a5dcc5e5ea81d91cc",
+      "wrongPageManifest": "44e9b8050103e65c6a4b9c22c8a935058997a043c1e1d7eb19d0c7b8595c4066",
+      "secondsToVerifiedHealthy": 4.646,
+      "secondsToVerifiedWrongPage": 13.678
     },
     "jackmoore/autosize": {
       "upstreamCommit": "1e0229b9bb9f51c2b6a2756d901a023b475fa950",
@@ -105,10 +107,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Simple Autosize for textareas",
-      "healthyManifest": "ab8561b9729112025df1b2942be401723ab89e268592065e309a8157843ccfd7",
-      "wrongPageManifest": "3903aaf5c61fef13d4f7499715a4694ca278bb7e92f5d36ae4d50b399f8fb03c",
-      "secondsToVerifiedHealthy": 9.705,
-      "secondsToVerifiedWrongPage": 23.005
+      "healthyManifest": "7f973f739b6f27674317e5a334ec78dc25df60a807b8c945fa090c3c828dd3b7",
+      "wrongPageManifest": "1a45912e6d9c36580971ce70d539bdd331c8f1f61b9c67d3819337b5ed58f2e3",
+      "secondsToVerifiedHealthy": 3.983,
+      "secondsToVerifiedWrongPage": 12.962
     },
     "jackmoore/colorbox": {
       "upstreamCommit": "d6490ea29cfe6ce80908011b52d5aff58114facc",
@@ -116,10 +118,10 @@
       "baseline": "infrastructure_failed",
       "candidate": "passed",
       "expectedTitle": "Colorbox Examples",
-      "healthyManifest": "ea0fedd3d92bcddcbaee5236cd96116ac312fef32a72b9b0c9254b8d7e9b24cf",
-      "wrongPageManifest": "c53db69215093ea9ba6517449528148f560c5bbece960424647e26b38b8c9d75",
-      "secondsToVerifiedHealthy": 10.259,
-      "secondsToVerifiedWrongPage": 23.241
+      "healthyManifest": "acf1f974db44aaafb7a82dd53e1fc573120773512d5d7a811096e395a8a61e03",
+      "wrongPageManifest": "584ae59cdc578b1c8aa36d4f44546af7eaa43f3cab2be74d48c05ff0df8621a0",
+      "secondsToVerifiedHealthy": 3.501,
+      "secondsToVerifiedWrongPage": 12.094
     },
     "jackmoore/zoom": {
       "upstreamCommit": "13eed6ebaf8976ede2f32258acf9086d26ed5a78",
@@ -127,10 +129,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "jQuery Zoom Demo",
-      "healthyManifest": "faf7e60dc67ffd274e5ad81ac46dd02cdef84bb51725760bf736d355253e8be9",
-      "wrongPageManifest": "1bc956570549e06d75ca2ed1694faddc9120b226baf2f4f3a0b15cb8aa9852a0",
-      "secondsToVerifiedHealthy": 7.65,
-      "secondsToVerifiedWrongPage": 21.887
+      "healthyManifest": "970c838ff5f1fd6fd88efdc87f6a8ab2c75433a2961e791b48ccc5f5507973c9",
+      "wrongPageManifest": "850d5a049659580b3eac254237a6c252bebd29116494f2bfa9a202f4c607f52d",
+      "secondsToVerifiedHealthy": 4.049,
+      "secondsToVerifiedWrongPage": 12.126
     },
     "jakesgordon/javascript-breakout": {
       "upstreamCommit": "eed59e2affa9423b93d2ac8ff93061bb88b33284",
@@ -138,10 +140,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Javascript Breakout",
-      "healthyManifest": "0c230494b8c5f8ae4679756a4bc769a380082179754ec6b05133f7075e571624",
-      "wrongPageManifest": "a0b5e3e00a1c6e700362071968e160206d66c3755ed23c26efcf71a93e4ffa3d",
-      "secondsToVerifiedHealthy": 10.484,
-      "secondsToVerifiedWrongPage": 21.347
+      "healthyManifest": "f39b9870d47c2b5177a59b7a8ab6a150043e319b9be7098ab4d0b10a3b2a4aa8",
+      "wrongPageManifest": "22f1fa5bfd4b0504f2ed66e6481e12573e1b35be335db34a5ea91e7363b2287f",
+      "secondsToVerifiedHealthy": 5.887,
+      "secondsToVerifiedWrongPage": 14.737
     },
     "jakesgordon/javascript-tetris": {
       "upstreamCommit": "e5c0c42f7dac0f3514a55eff656c6e22e95d68ed",
@@ -149,10 +151,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Javascript Tetris",
-      "healthyManifest": "3404ae90287247eede5630f4102a1078ece16b2c2ec5f52f52009d503fd7a50e",
-      "wrongPageManifest": "e2af589c970786c5b56a0b236e0e8efcf73f7a477dbe8e0bc451b067812cd8ac",
-      "secondsToVerifiedHealthy": 9.73,
-      "secondsToVerifiedWrongPage": 21.903
+      "healthyManifest": "3347874a544adae91652d2303908dba98521fc2fdd63cb15288f1952041bbb77",
+      "wrongPageManifest": "2fbd8b33ee0dd6af2021863d25b1de97be99b3d1636a5b27e618a2b6f2fdc50b",
+      "secondsToVerifiedHealthy": 4.564,
+      "secondsToVerifiedWrongPage": 13.128
     },
     "jbt/markdown-editor": {
       "upstreamCommit": "58aa8bfe18c5a30af2c6fb08221b00b841688dd9",
@@ -160,10 +162,10 @@
       "baseline": "assertion_failed",
       "candidate": "passed",
       "expectedTitle": "Markdown Editor",
-      "healthyManifest": "245579b311aaf22a8c1cbacb3b660127a75d3c2d0b140b3f3699fe491c58bf12",
-      "wrongPageManifest": "dcddc9dc2218ae4bfab5c9633008d84f105a9ea8108e47d6715ab07c110d9aef",
-      "secondsToVerifiedHealthy": 9.376,
-      "secondsToVerifiedWrongPage": 22.846
+      "healthyManifest": "5743c4c70917dfccfb3a97ecbb744a6786e5b1be69f0ea5c5bad80c521798e89",
+      "wrongPageManifest": "9741ba49a1641dae1cba3a22aadf2708b334938659675df966843295df6576cf",
+      "secondsToVerifiedHealthy": 5.191,
+      "secondsToVerifiedWrongPage": 13.194
     },
     "jeresig/jquery.hotkeys": {
       "upstreamCommit": "f24f1da275aab7881ab501055c256add6f690de4",
@@ -171,10 +173,10 @@
       "baseline": "infrastructure_failed",
       "candidate": "passed",
       "expectedTitle": "",
-      "healthyManifest": "26632515c8edd8b20037971129837bf103432e3010ffdaab38ef88ce8a8b0dd0",
-      "wrongPageManifest": "20fb2652a6b5d85a0063baa8831ae52ea8e58cfbfa167d0a91f6c4bc0506fd93",
-      "secondsToVerifiedHealthy": 7.215,
-      "secondsToVerifiedWrongPage": 18.032
+      "healthyManifest": "096bfa7dc1edbf811a5ac104e69f294d05ea02ee08e9b5b87c7904d51a976382",
+      "wrongPageManifest": "5ed0e6a8588424c2eb93af16d7ad115ff756a18b3825a109caca11d84eee349b",
+      "secondsToVerifiedHealthy": 4.681,
+      "secondsToVerifiedWrongPage": 14.335
     },
     "josdejong/jsoneditor": {
       "upstreamCommit": "85dfeee8129f2a47ca67d8475327f9e3716797d5",
@@ -185,10 +187,11 @@
         "static_assets_missing"
       ],
       "configuredAfterUpstreamBuild": {
+        "run": "release tarball with pinned upstream build and configured entry",
         "installSeconds": 11.69,
         "buildSeconds": 15.83,
-        "functionalWorkflowManifest": "f40b81ddac3822d76067f0a082b95bdf9ad813ed9155425eeeaacaaed2529596",
-        "wrongPageManifest": "240b810bcb0428933cc570f2c3aacf0086a648bc671e5c148b2440caee40b912"
+        "functionalWorkflowManifest": "2b53a01d8a056ec22c038b0bf2b5a008cdb09b24ce1e229d5b76f46ed99811f4",
+        "wrongPageManifest": "dc66bdc14159aaa9176fb86ac6953067ec5b3f7b49199be6dfb802d4bc6fcb02"
       }
     },
     "josdejong/mathjs": {
@@ -200,10 +203,11 @@
         "static_assets_missing"
       ],
       "configuredAfterUpstreamBuild": {
+        "run": "release tarball with pinned upstream build and configured entry",
         "installSeconds": 7.8,
         "buildSeconds": 1.17,
-        "functionalWorkflowManifest": "17e448f1ce7fa677d8ee310751c520f858fb99718244a0b87e8bfaa2e587974e",
-        "wrongPageManifest": "28315507d55aee6b686c984665c8cd0d943fc91a7c49c0ed95c16f7af9705aa4"
+        "functionalWorkflowManifest": "6ed12c407e77cd83d261d2f18257bdf86f6d42e98dd95481df87f042eccc9c8d",
+        "wrongPageManifest": "a81bfab02de07d06d2919fa59b527a467b9273587a56b5fd38079a2b349e6351"
       }
     },
     "jquery/jquery-ui": {
@@ -212,10 +216,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "jQuery UI Demos",
-      "healthyManifest": "e3d0cdf65a58a9e8162383337ccf1e499076d8160278337bd2b21cc5f011e5d8",
-      "wrongPageManifest": "dc5d593431b7bf2050084914d3104b644e120676946f067708150a2350827c0c",
-      "secondsToVerifiedHealthy": 8.291,
-      "secondsToVerifiedWrongPage": 20.616
+      "healthyManifest": "a189e67b7322880405dd2b4a7373a15b0bea2903b1037344a35447ed517d5ecc",
+      "wrongPageManifest": "9fa0fb7fe25996df3c6e700f15d843e0eaabd8209aa2f699b270f10bdce61921",
+      "secondsToVerifiedHealthy": 3.286,
+      "secondsToVerifiedWrongPage": 11.823
     },
     "LeaVerou/bliss": {
       "upstreamCommit": "497bd7b9c21774e5c154209a45d8ceb168715e03",
@@ -226,10 +230,11 @@
         "static_assets_missing"
       ],
       "configuredAfterUpstreamBuild": {
+        "run": "release tarball with pinned upstream build and configured entry",
         "installSeconds": 10.61,
         "buildSeconds": 1.08,
-        "functionalWorkflowManifest": "d5d37ea4c18504ba8e1689d82c81c82ed3f89761b8586c30dac44ac2a80cfd72",
-        "wrongPageManifest": "906b69c0e67bc5887fdc19390500a2fa47dd41bd04896f07b82b31ce05b834d8"
+        "functionalWorkflowManifest": "2902dcba3fe78966de8b5b789c0d452d4910f0bbff81e22e5a5113eb522ab2e7",
+        "wrongPageManifest": "48d9b7c513467ba7db4d9e0b40f8aa1da64145ef607d099c69dfa2aeb619bb27"
       }
     },
     "LeaVerou/css3patterns": {
@@ -238,10 +243,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "CSS3 Patterns Gallery",
-      "healthyManifest": "00269c1ec76c2e1278f65332c1f9ad8b918087115cf75d03c52dda8e99ff395f",
-      "wrongPageManifest": "1d28704943dd039a613e6af4c0130a71d84881c3d23b3d2a5b7d0c9870e94159",
-      "secondsToVerifiedHealthy": 20.435,
-      "secondsToVerifiedWrongPage": 34.333
+      "healthyManifest": "9b5bb4ad06ba137c41111d4450148d413310701fb826f502d93614da8e1eb5a1",
+      "wrongPageManifest": "c5420f4f5ac91cbb7525da29aa7528730bdb8dfbe596fcccc6b830a1ff200f1a",
+      "secondsToVerifiedHealthy": 3.756,
+      "secondsToVerifiedWrongPage": 12.104
     },
     "LeaVerou/cubic-bezier": {
       "upstreamCommit": "a95f0a4674ef56eb760e0413276dc13d9a70f2fa",
@@ -249,22 +254,10 @@
       "baseline": "assertion_failed",
       "candidate": "passed",
       "expectedTitle": "cubic-bezier.com",
-      "healthyManifest": "942c3cbb7306742bee573917a787d1a0ae4798d0ce8af12565ea2113b3350f9a",
-      "wrongPageManifest": "96309623b336f7af876a4702595e028f8720bd87bfd9c5c8e8569bcc88b8f7d4",
-      "secondsToVerifiedHealthy": 6.123,
-      "secondsToVerifiedWrongPage": 15.189,
-      "firstAttempt": {
-        "healthyOutcome": "inconclusive",
-        "controlOutcome": null,
-        "healthyManifest": "c6c881cc2f3491902ef6301e23f5e9381b56b9ea9b0e8e92e100d23f19ae03ec",
-        "controlManifest": null,
-        "healthySeconds": 16.614,
-        "controlSeconds": null,
-        "failure": [
-          "browser_timeout"
-        ]
-      },
-      "replayConcurrency": 1
+      "healthyManifest": "c9bfa67fe129a0d222c91aed172c94419dc19f5ec987d438261b22fcf03464ad",
+      "wrongPageManifest": "dcc1e6eb8fd261ad107d1060231f12144b90184d38334b22353f7a1fd93c03d3",
+      "secondsToVerifiedHealthy": 3.529,
+      "secondsToVerifiedWrongPage": 11.793
     },
     "LeaVerou/prefixfree": {
       "upstreamCommit": "cf4c0051cf54f353c1473b6a7733e931e51f8176",
@@ -272,10 +265,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Prefix free: Break free from CSS vendor prefix hell!",
-      "healthyManifest": "5f3a36e8f30e2317a427e0c71898b40c51bd26d2c3437bc3558bb2d5101f2b06",
-      "wrongPageManifest": "7a865ea54d83ebab1fea54226b736dc9425f71bccc68873ce5ef7fcc182beb33",
-      "secondsToVerifiedHealthy": 14.201,
-      "secondsToVerifiedWrongPage": 36.557
+      "healthyManifest": "982a5a74deee2111f122388f1fe7f98d2f409239078705662362581cd4729182",
+      "wrongPageManifest": "5103376387967b5b1de6996bfba835f6319a9c12ae904bd0b4cd20f01aa49010",
+      "secondsToVerifiedHealthy": 4.421,
+      "secondsToVerifiedWrongPage": 12.789
     },
     "lonekorean/highlight-within-textarea": {
       "upstreamCommit": "8e16e3acea7af5733c6a3b671194199327e0a8b2",
@@ -283,10 +276,10 @@
       "baseline": "passed",
       "candidate": "passed",
       "expectedTitle": "Highlight Within Textarea",
-      "healthyManifest": "60585f3151964a054911f258679b4e0872ee890b3ef3e85e9f376ac0f1659e2b",
-      "wrongPageManifest": "1c91aa4a4483657724da3dc58eeb6aa387230744e014c1d32e90a22f8ce44d1c",
-      "secondsToVerifiedHealthy": 10.295,
-      "secondsToVerifiedWrongPage": 23.303
+      "healthyManifest": "44d4010c058b332a05056f72dbc2169135b9608fce827b564b7f02bb94cfec9c",
+      "wrongPageManifest": "7f66732c69b4f2f5382fd7db8c81e30c96435f9e07f482dd83a065180e3eb167",
+      "secondsToVerifiedHealthy": 3.904,
+      "secondsToVerifiedWrongPage": 12.343
     },
     "niklasvh/html2canvas": {
       "upstreamCommit": "6020386bbeed60ad68e675fdcaa6220e292fd35a",
@@ -297,10 +290,11 @@
         "static_assets_missing"
       ],
       "configuredAfterUpstreamBuild": {
+        "run": "release tarball with pinned upstream build and configured entry",
         "installSeconds": 20.44,
         "buildSeconds": 12.39,
-        "functionalWorkflowManifest": "24d2f0ab42289268279faf27058628c3e97a336b1fdea97890417c70dbeeab7f",
-        "wrongPageManifest": "9dca9fe9e71346a2d29e6887ded4a6437702400f3c778afa2bffff1fd8b184e7"
+        "functionalWorkflowManifest": "f58ece9f3ce7bc6f1fbebd366d9676fdcbe52c043b1db473b2cad04af596c217",
+        "wrongPageManifest": "867cbdaec352c3c506ee61f150783dd92d49ad028fc90306f9f94b9f9823d78b"
       }
     },
     "SortableJS/Sortable": {
@@ -309,10 +303,10 @@
       "baseline": "infrastructure_failed",
       "candidate": "passed",
       "expectedTitle": "SortableJS",
-      "healthyManifest": "97b01cf4981cc942c728a4fe0106881d10890e324a6e63d127abdfc30b53b48c",
-      "wrongPageManifest": "1600f8c4741b8401bd3a104dae8e5d1c154298b4e30671e7ac32c9dc1a360410",
-      "secondsToVerifiedHealthy": 8.081,
-      "secondsToVerifiedWrongPage": 23.342
+      "healthyManifest": "86486b5d20b961c62a2a7a7a8f1762cbf946ba25f1c0c09f7655feeb259a3832",
+      "wrongPageManifest": "2530bdc119541360184e206d5b995c44388f09c0287ba1b4df49980b39ffa5c6",
+      "secondsToVerifiedHealthy": 4.288,
+      "secondsToVerifiedWrongPage": 13.171
     },
     "zenorocha/clipboard.js": {
       "upstreamCommit": "899378dee9681dcf4cb3d702c23a3f3cd9f473d8",
@@ -320,10 +314,10 @@
       "baseline": "infrastructure_failed",
       "candidate": "passed",
       "expectedTitle": "constructor-node",
-      "healthyManifest": "bd17e6dc9be2931e49636d9a4331ac58c0cd3809394175433788038e06596ead",
-      "wrongPageManifest": "c92601cfd18f3eaf2bacc31762bff31ed7fd7e9fd92d37c8bd33fcfe5605a61c",
-      "secondsToVerifiedHealthy": 7.922,
-      "secondsToVerifiedWrongPage": 20.072
+      "healthyManifest": "d9862f8d2798a03dd4a087b38a07c45b971bdad4706187b65bd0408444372102",
+      "wrongPageManifest": "359cbf3158f145bbadafb9eb39dd10dfe4bee4279943f431b7b4a9a0d325f76d",
+      "secondsToVerifiedHealthy": 3.183,
+      "secondsToVerifiedWrongPage": 11.135
     }
   }
 }

@@ -2,11 +2,11 @@
   "package": {
     "name": "tracegrove",
     "version": "0.8.0",
-    "integrity": "sha512-6MwXSGN8SqEHZh9wOYV0jnPKUpYT7z928Q/2sNwvVd+lpoZt0PbjxtpwjMJVKUE2u9136bh8g5o12DOSNMwHig=="
+    "integrity": "sha512-r7Z63ob8cr8XBLZgo5DCoDDw3FpE6DTn/p1nZc2EtOgan2r/Ru9yWli3EBxq7KB+HWmop2oJsc8qnWwOU3tEDw=="
   },
   "node": "22.22.2",
   "chromium": "156.0.8078.79",
-  "firstPassJobs": 3,
+  "firstPassJobs": 2,
   "retryJobs": 1,
   "repositories": [
     {
@@ -17,28 +17,12 @@
       "observed": "stoke firewood2",
       "attempts": [
         {
-          "caught": false,
-          "elapsedSeconds": 14.496,
-          "healthy": {
-            "outcome": "infrastructure_failed",
-            "execution": "exec_dcfb1d02cd78021c",
-            "manifestSha256": "1b2ab76327474eec55fbd3fe4bfb09817954faee4b4830f59a756b3682c025d7",
-            "source": "2acd7df1711155faaaf3ffc8823ded9005169907d54d89d9ebf0c76eb5281359",
-            "verified": true,
-            "failure": {
-              "step": "browser_navigate_1",
-              "message": "browser_timeout (invalid_or_truncated_browser_observation)",
-              "observed": "browser_timeout"
-            }
-          }
-        },
-        {
           "caught": true,
-          "elapsedSeconds": 21.067,
+          "elapsedSeconds": 13.883,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_7a0e1b72f8e0e392",
-            "manifestSha256": "bff7701aa5d1a9d18bfba43238d1c54be0570387e8ef2c0a8addbf207467b855",
+            "execution": "exec_8b27e40ce9940051",
+            "manifestSha256": "eec4b9728ca9c8721b8afab49683c1dc1aba350b7082d224c33f2142ce28c2f4",
             "source": "2acd7df1711155faaaf3ffc8823ded9005169907d54d89d9ebf0c76eb5281359",
             "verified": true,
             "lastCheck": {
@@ -51,8 +35,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_a8edcf137f07e251",
-            "manifestSha256": "8c8c8af4587e51e10ca75dca5d117190a886aaf92edb970aeb25b55df03c4c71",
+            "execution": "exec_76aedc3e7b4488cd",
+            "manifestSha256": "43baeba67be8e493ad04fcd9b8607e2b4d6aa221c581a2cab8cada78549f7c6f",
             "source": "b29c7ee66f993f9072ac1d5789baf44bd7f7a0dd2d1f3e026e7df712c840e58d",
             "verified": true,
             "failure": {
@@ -80,11 +64,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 34.002,
+          "elapsedSeconds": 13.7,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_13c7b55868251654",
-            "manifestSha256": "4239b51e240e112b7024f1b526f38e90c3aa36fdae16a65e853b3e17931fceee",
+            "execution": "exec_5847697f43cf87c3",
+            "manifestSha256": "96ce4cc65b15f34a7c655538b33c8fb2024cbfcd4189da0ca95856f9f24a652e",
             "source": "d4ebf8b4ff32dcc75c948c17176c671bd584d2bbdad9d32ad64b43e2988cb02e",
             "verified": true,
             "lastCheck": {
@@ -97,8 +81,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_37cb26a2ed51d8f7",
-            "manifestSha256": "e52cdf34588c9ccf254a7a06e81447e8bd872bf25068af95704989930c0428c1",
+            "execution": "exec_f538e8490c96c26f",
+            "manifestSha256": "a519075c67b9e9bb653a98380626a3c100f9371cded8f5819ea11f1437ab465a",
             "source": "099f45be6dec64137b15b5e26503390bf5c65be81a6574ff2c46c8a3932444a2",
             "verified": true,
             "failure": {
@@ -126,11 +110,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 35.353,
+          "elapsedSeconds": 14.148,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_796659e69565395e",
-            "manifestSha256": "d66b78cb312bd4048c994c93c3b2388de9ef3405c0313a5dbf03f0b8eb8bb6f5",
+            "execution": "exec_a51b13320191b0fa",
+            "manifestSha256": "6873aa797dd0440e2287082d4d566028ad078256a55648e51f1b719b798e809a",
             "source": "e1652f1356c38ea354a632580b03f4643f4ac489aa6c3bff2e5102531e8601d0",
             "verified": true,
             "lastCheck": {
@@ -143,8 +127,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_d88453f1c08fa7d0",
-            "manifestSha256": "711acbb1afac821f84556c2c1bcf763e6386096cb1d9a05d4d4cc91e3a1d2fe6",
+            "execution": "exec_37defa648acb68ce",
+            "manifestSha256": "847b6604ee3a3cc551c9587686cd706c959ab207a1d8f937b3ce82c504b4b11e",
             "source": "9a8e8559de63ac77f8dbb5048399b925ff6d85c1472b276332cb00c07f8a8708",
             "verified": true,
             "failure": {
@@ -171,28 +155,12 @@
       "observed": "0,0,0,0",
       "attempts": [
         {
-          "caught": false,
-          "elapsedSeconds": 19.472,
-          "healthy": {
-            "outcome": "infrastructure_failed",
-            "execution": "exec_3810c0c13bad9d0f",
-            "manifestSha256": "e307f0286f3156e331c1b51088407f3ac27af76b94a54056283a3e141c66c0c2",
-            "source": "c8f576331a983189b7d09e20fcca9c867be37b94f10b32cb3bad618ec1c47dca",
-            "verified": true,
-            "failure": {
-              "step": "browser_navigate_1",
-              "message": "browser_timeout (invalid_or_truncated_browser_observation)",
-              "observed": "browser_timeout"
-            }
-          }
-        },
-        {
           "caught": true,
-          "elapsedSeconds": 18.658,
+          "elapsedSeconds": 14.089,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_c05eac1d4d92d970",
-            "manifestSha256": "de59f5cd383649f4d21b5c48cb03a2973b9adbce435ff1632fa778712ea96ee5",
+            "execution": "exec_6e1f71c00ff4ba09",
+            "manifestSha256": "f43cf666bec0b5ce815ba607e5587305136c0bb61294e4a0a3916b505547ecd9",
             "source": "c8f576331a983189b7d09e20fcca9c867be37b94f10b32cb3bad618ec1c47dca",
             "verified": true,
             "lastCheck": {
@@ -205,8 +173,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_7db4ca247b917fcf",
-            "manifestSha256": "82d7d744dcc70f29f959c2f8026549f707bf32ad7c8b19a9198428775b21da98",
+            "execution": "exec_e690f90bd9f3a79b",
+            "manifestSha256": "2358b3353ec5f3c418b2d30bf7d2c8c641253958065cb6e0b7f03a9d75b81e9f",
             "source": "7760e49dd3f01c551d4f551c55f12da4842e75e15d558e2bd3519e15f4ed7b89",
             "verified": true,
             "failure": {
@@ -234,11 +202,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 23.205,
+          "elapsedSeconds": 14.243,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_7f329274c1f183d4",
-            "manifestSha256": "9ea77f27dc81185e6c0d5dac0c7d2eb618040d94f8b647bdc15f13790bed2015",
+            "execution": "exec_d8ca5254fbc76323",
+            "manifestSha256": "a8ac6489e170f8928bf9cec452c000b01786477e3d0029fcc0c32c1600e76f56",
             "source": "4eb6c82082bbf1dc7361164e54ca86125bef0506d38111cfa476c22245fb97ca",
             "verified": true,
             "lastCheck": {
@@ -251,8 +219,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_79f6b5bc3064e290",
-            "manifestSha256": "bbf93fdbb6cbb35f1e3b6507febc3272783b1d38e4ae924418293516d07b8911",
+            "execution": "exec_7c12cdc02103630d",
+            "manifestSha256": "5d9aa46f6eca1436eeea6f254d185c249fc8454a6c4ca48d7fcea27ced34c210",
             "source": "a80285dc5600a5341bb008bf42bf7ef6b1ae4fb7a65e4a15d7c5c643906e4e6f",
             "verified": true,
             "failure": {
@@ -280,11 +248,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 27.65,
+          "elapsedSeconds": 17.887,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_df1351c70b9502e1",
-            "manifestSha256": "e6e8223eb4c9f7e21997d9a9c7cf47be0021dcee45e30ae5c3cf218a0371d94b",
+            "execution": "exec_1f0b1fb70e1f0ac1",
+            "manifestSha256": "c831211ea5ed0518996f09f93e3d1b64698db68d5abf97444cb1d4df502743f7",
             "source": "15f1ac2cbf7b00b41cc10dbb2e8ab386b952032cec87e08173a46f524e265188",
             "verified": true,
             "lastCheck": {
@@ -297,8 +265,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_b0031c4abddc8cfe",
-            "manifestSha256": "e534b2ef99893cd0cc7b0d66942a7981713fa8d4b2a368dbec4f6002f308afc7",
+            "execution": "exec_c9369dde486a7abb",
+            "manifestSha256": "39e86307f59890a57796462531ca57189d29f534360f3fa4d2513dad5b18dc1c",
             "source": "26083a06918bbae42633d6f6c9f9f1347f8729e44c556972b722acf1ed6cc3d6",
             "verified": true,
             "failure": {
@@ -326,11 +294,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 24.511,
+          "elapsedSeconds": 13.264,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_69740708c35ba65f",
-            "manifestSha256": "2b4590beb805597253ec7c1efcc3099ca7f151605d61ec9231c072e532ae54f1",
+            "execution": "exec_1a25731b3b05ac06",
+            "manifestSha256": "9963d901c8f7c96d312859e8d97ed331b70b398afb6abe2295db1fa881a17084",
             "source": "51c8d3c0378687d2a93ee5f8e81221aa6414fba07a4b15d44b687495f6278501",
             "verified": true,
             "lastCheck": {
@@ -343,8 +311,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_785fbe44eb882a20",
-            "manifestSha256": "bb99a38ad61aadd12e2f03e9d8fce03efd79aa7935ceae0f6aa126d9d459cdfa",
+            "execution": "exec_15c9c88c543046f4",
+            "manifestSha256": "ffa64263b1be473b36a6cf324d1075ea9b6330f1bdc9fc26466dea3f2f8b3072",
             "source": "cf548981e761e8535eddcb41672fae4f26200103534fbe2cefb624e51a45236f",
             "verified": true,
             "failure": {
@@ -372,11 +340,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 25.708,
+          "elapsedSeconds": 14.118,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_2d2a05a6659b057d",
-            "manifestSha256": "20d58e316f2bcf2e32de0640867234d4c0161681b0708592aebe120f9f80ac5e",
+            "execution": "exec_bef9b45eb2bf76cd",
+            "manifestSha256": "9d20b42db78e5b1d9fade53bfbccd6ff640cd6b6fbb446918e54db5f5c9ad9c8",
             "source": "4361848725d0cbab2527a36df23a5863663001772d60bdf45c11d46672a178de",
             "verified": true,
             "lastCheck": {
@@ -389,8 +357,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_86e7a9c8ea4e6e4a",
-            "manifestSha256": "62e164902a1b662ed9dc9907cfdfdeccd01218ad2951441cb1fb9b255a806d1c",
+            "execution": "exec_0cdcb7a65f3cdcb0",
+            "manifestSha256": "1182e4405a7ce8981e6f76bd33950ec71a1289b06b76dd7495d78d1ed1121d40",
             "source": "843b4b086aa98f2dc8b38b5f0104bb19558617eb4728d99326ce1d78403bfa72",
             "verified": true,
             "failure": {
@@ -418,11 +386,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 29.691,
+          "elapsedSeconds": 15.1,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_fcc0b5472e9237b8",
-            "manifestSha256": "fe71b8698e778315091d0f584f940f9bab342a697abd04ca7ee3244a33ad2a77",
+            "execution": "exec_185c3859357b3689",
+            "manifestSha256": "3a7b0602fd3c16e9af90a3028a10400197b95a0f4d6be785ec71ca454e256e4c",
             "source": "2f0eba236340de1596ec1384776e33f943155ac808cdf665f33af09beb1d29c3",
             "verified": true,
             "lastCheck": {
@@ -435,8 +403,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_623cda9f9e41e1de",
-            "manifestSha256": "2bde72f4f7ff76706e4686dd9cf797ad52ba4ef5ffcaf422ad8d4be5b0d21643",
+            "execution": "exec_b42f66814d9f133d",
+            "manifestSha256": "790ca1f682dd01fd4d32c28d6f3768ea44bed73402a3940e5aebcbf3fcd680e3",
             "source": "d0bf1010e083be613722eb69532d11b1d904bdd696e0412a7ae57ddca5ee3ccf",
             "verified": true,
             "failure": {
@@ -464,11 +432,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 76.555,
+          "elapsedSeconds": 36.096,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_9d525de47b3e8145",
-            "manifestSha256": "c061d4d1fc6e2ec2b001516ca37814e37dc5d56175e246607fbb1006e5a89503",
+            "execution": "exec_7f2a371caf9f665e",
+            "manifestSha256": "8d1a61a3e458c0dbda04ea35cd2abac39a1b37fdbc7c43bb16d7f5a1778b37cc",
             "source": "d74b18e485f6a8535c010cca3379b3f576206c3dc166e69c53741f57626f28f6",
             "verified": true,
             "lastCheck": {
@@ -481,8 +449,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_045550063fd2a10d",
-            "manifestSha256": "5e11513480aff01320ee748a19f54b64564494557f8ef519805e9856a83464b7",
+            "execution": "exec_034b1e4e1a4f77c6",
+            "manifestSha256": "bc1604f0569a63acd80e01295c7df640cf36147afda27f7c44067bc367e937bc",
             "source": "47483d1165ffd4ee31958d7a323fc48f82f254fefd35b838a70dd260fd3f47a0",
             "verified": true,
             "failure": {
@@ -510,11 +478,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 31.912,
+          "elapsedSeconds": 16.645,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_0c55541376bbedb7",
-            "manifestSha256": "408d1c9297e36192614f5ec3e6c441894eee8aff2400ee22db7c36fc86f33aba",
+            "execution": "exec_e6cfbc926f8ecc95",
+            "manifestSha256": "11d1ed2db89843556892be081b3337fc3a3f8869cf8cc4d675dc7a51b9007191",
             "source": "e7d6a3b46748dbe7ed6dac3fa6f65a7ea4d4a54ba796aaa61fed7abaabd4e130",
             "verified": true,
             "lastCheck": {
@@ -527,8 +495,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_a15167340c563cdf",
-            "manifestSha256": "979cff9d23ecb64a0671cd786b09e1bf8da13cb67c45b028caeaa7d16c58d4bc",
+            "execution": "exec_42b1fd41bff9793f",
+            "manifestSha256": "c234795e2f8e259f2f97440a965fc0d869a37199f5a77429e670e812820bfdf2",
             "source": "770109688e1c26b875766cc2415a9d6e27f6467fefa68e7a558662a5960ac4f2",
             "verified": true,
             "failure": {
@@ -556,11 +524,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 20.83,
+          "elapsedSeconds": 11.218,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_2dd76ef4f41cee3d",
-            "manifestSha256": "e93d6d39242382585f84a37515ba0d31d9b98bec7c3be92f89e5f9ce1e8b0cd5",
+            "execution": "exec_a252cdee071a0b28",
+            "manifestSha256": "5a81abe0da708fb71caeed5436152af431df556633dc65afe3c553fa12aadd6f",
             "source": "3e8a098e28d65d97791d5804d2f261ff5c64c1ef30257ca025822a39f13addf8",
             "verified": true,
             "lastCheck": {
@@ -573,8 +541,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_b1e7acfe8a2e3d44",
-            "manifestSha256": "cf32202cb7c8d00e14870979376ab86781c0cc3b6da0fcb2d3474bdc270da549",
+            "execution": "exec_61acf9b44e3cc78d",
+            "manifestSha256": "3e7fedb32fe91b37b882a3bf8c65a6629cfdde03851f63dfff4ccd636b954c99",
             "source": "95afbcd046662b57f3ef4ed8321b3d5791c2a7d43966723db4c04c81c1276acd",
             "verified": true,
             "failure": {
@@ -602,11 +570,11 @@
       "attempts": [
         {
           "caught": true,
-          "elapsedSeconds": 57.366,
+          "elapsedSeconds": 38.012,
           "healthy": {
             "outcome": "passed",
-            "execution": "exec_57e737b64931f8da",
-            "manifestSha256": "f2a7c21a04e988b51a15c3e0048c5d66e3cb9b1c549fea8a9e73dc0a3ddae7d3",
+            "execution": "exec_dac0b0158440f898",
+            "manifestSha256": "25db9cccc6323e109bcd79d018e40d2ac835a59491e922ffa0f99dfe3d64c40c",
             "source": "79839ee0caf2afc33941b528e3d45f1abcdefa5644ebfa25e3558531da227444",
             "verified": true,
             "lastCheck": {
@@ -619,8 +587,8 @@
           },
           "broken": {
             "outcome": "assertion_failed",
-            "execution": "exec_591782d3c9bc7d64",
-            "manifestSha256": "ab8167aa162bc707fc6e230f4b684ec7923b2c8d17e65b7c43153766483929a7",
+            "execution": "exec_a1a1907ebe4a4eeb",
+            "manifestSha256": "a91cbe2951ccb928ea778e5daf266120f0f0d6cd7a95fa4fedcc7e380d7e7a7b",
             "source": "2b6d84f39847c84f7fbeb6cb43438ace1fe17a50ba853f749970f17e3ae942e4",
             "verified": true,
             "failure": {
