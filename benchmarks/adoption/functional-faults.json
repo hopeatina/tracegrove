@@ -1,0 +1,235 @@
+[
+  {
+    "repo": "doublespeakgames/adarkroom",
+    "defect": "Double the wood cost of stoking the fire",
+    "change": {
+      "path": "script/room.js",
+      "before": "cost: { 'wood': 1 }",
+      "after": "cost: { 'wood': 2 }"
+    },
+    "observed": "stoke firewood2"
+  },
+  {
+    "repo": "jbt/markdown-editor",
+    "defect": "Show Markdown source in the preview instead of rendering it",
+    "change": {
+      "path": "index.js",
+      "before": "out.innerHTML = md.render(val);",
+      "after": "out.textContent = val;"
+    },
+    "observed": "# New Document",
+    "readback": {
+      "browser": {
+        "kind": "read",
+        "target": {
+          "by": "id",
+          "name": "out"
+        }
+      },
+      "expect": {
+        "text": "New Document\n"
+      }
+    }
+  },
+  {
+    "repo": "SortableJS/Sortable",
+    "defect": "Apply a persisted sort order in reverse",
+    "change": {
+      "path": "Sortable.min.js",
+      "before": "t.forEach(function(t){n[t]&&(o.removeChild",
+      "after": "t.slice().reverse().forEach(function(t){n[t]&&(o.removeChild"
+    },
+    "observed": "DraftReview"
+  },
+  {
+    "repo": "LeaVerou/cubic-bezier",
+    "defect": "Ignore the coordinates in the bookmark",
+    "change": {
+      "path": "interaction.js",
+      "before": "new CubicBezier(decodeURI(location.hash))",
+      "after": "new CubicBezier('#0,0,0,0')"
+    },
+    "observed": "0,0,0,0"
+  },
+  {
+    "repo": "LeaVerou/bliss",
+    "defect": "Drop text when assigning DOM properties",
+    "change": {
+      "path": "bliss.shy.js",
+      "before": "this[property] = value;",
+      "after": "this[property] = property === \"textContent\" ? \"\" : value;"
+    },
+    "observed": ""
+  },
+  {
+    "repo": "jackmoore/colorbox",
+    "defect": "Label the modal dismissal button as a next action",
+    "change": {
+      "path": "jquery.colorbox.js",
+      "before": "close: \"close\"",
+      "after": "close: \"next\""
+    },
+    "observed": "next"
+  },
+  {
+    "repo": "zenorocha/clipboard.js",
+    "defect": "Publish the operation name as the copied text",
+    "change": {
+      "path": "dist/clipboard.min.js",
+      "before": "{action:n,text:t,trigger:e,",
+      "after": "{action:n,text:n,trigger:e,"
+    },
+    "observed": "copy",
+    "setup": [
+      {
+        "path": "demo/target-input-number.html",
+        "before": "<!-- 2. Include library -->",
+        "after": "<output id=\"copied\">Waiting</output>\n    <!-- 2. Include library -->"
+      },
+      {
+        "path": "demo/target-input-number.html",
+        "before": "console.info('Text:', e.text);",
+        "after": "document.getElementById('copied').textContent = e.text;"
+      }
+    ],
+    "append": [
+      {
+        "browser": {
+          "kind": "read",
+          "target": {
+            "by": "id",
+            "name": "copied"
+          }
+        },
+        "expect": {
+          "text": "42"
+        }
+      }
+    ]
+  },
+  {
+    "repo": "bigskysoftware/htmx",
+    "defect": "Serve stale content in a successful body swap",
+    "change": {
+      "path": "test/manual/body-swap/body.html",
+      "before": "A New Body, should still have a red border",
+      "after": "Stale response"
+    },
+    "observed": "Stale response",
+    "setup": [
+      {
+        "path": "test/manual/body-swap/body.html",
+        "before": "<h1>",
+        "after": "<h1 id=\"swapped\">"
+      }
+    ],
+    "readback": {
+      "browser": {
+        "kind": "read",
+        "target": {
+          "by": "id",
+          "name": "swapped"
+        }
+      },
+      "expect": {
+        "text": "A New Body, should still have a red border"
+      }
+    }
+  },
+  {
+    "repo": "fengyuanchen/viewerjs",
+    "defect": "Number the first gallery image from zero",
+    "change": {
+      "path": "docs/examples/custom-title.html",
+      "before": "(this.index + 1)",
+      "after": "this.index"
+    },
+    "observed": "Cuo Na Lake (0/9)",
+    "append": [
+      {
+        "browser": {
+          "kind": "click",
+          "target": {
+            "by": "role",
+            "role": "button",
+            "name": "Cuo Na Lake"
+          }
+        }
+      },
+      {
+        "browser": {
+          "kind": "read",
+          "target": {
+            "by": "id",
+            "name": "viewerTitle0"
+          }
+        },
+        "expect": {
+          "text": "Cuo Na Lake (1/9)"
+        }
+      }
+    ],
+    "sources": [
+      "docs/images/tibet-1.jpg"
+    ]
+  },
+  {
+    "repo": "josdejong/jsoneditor",
+    "defect": "Switch back to tree when the user selects form",
+    "change": {
+      "path": "dist/jsoneditor.js",
+      "before": "onSwitch('form');",
+      "after": "onSwitch('tree');"
+    },
+    "observed": "Tree ▾",
+    "setup": [
+      {
+        "path": "dist/jsoneditor.js",
+        "before": "box.textContent = currentTitle",
+        "after": "box.id = 'selected-mode';\n    box.textContent = currentTitle"
+      }
+    ],
+    "readback": {
+      "browser": {
+        "kind": "read",
+        "target": {
+          "by": "id",
+          "name": "selected-mode"
+        }
+      },
+      "expect": {
+        "text": "Form ▾"
+      }
+    }
+  },
+  {
+    "repo": "josdejong/mathjs",
+    "defect": "Add one to the result of evaluating the expression",
+    "change": {
+      "path": "examples/code_editor/dist/assets/index-*.js",
+      "before": "t=HZ.evaluate(e)",
+      "after": "t=HZ.evaluate(e)+1"
+    },
+    "observed": "43"
+  },
+  {
+    "repo": "jeresig/jquery.hotkeys",
+    "defect": "Normalize the pressed character to the wrong case",
+    "change": {
+      "path": "jquery.hotkeys.js",
+      "before": "String.fromCharCode(event.which).toLowerCase()",
+      "after": "String.fromCharCode(event.which).toUpperCase()"
+    },
+    "observed": "Waiting"
+  },
+  {
+    "repo": "niklasvh/html2canvas",
+    "defect": "Paint element backgrounds black during canvas export",
+    "change": {
+      "path": "dist/html2canvas.js",
+      "before": "this.ctx.fillStyle = asString(styles.backgroundColor);",
+      "after": "this.ctx.fillStyle = \"black\";"
+    },
+    "observed": "0,0,0,255"
+  }
+]

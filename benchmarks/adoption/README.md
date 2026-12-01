@@ -27,3 +27,17 @@ Use `--repo bigskysoftware/htmx` to select a single case, or `--jobs 4` to run f
 - These results apply to the selected workflows. The starter flow covers initial navigation and title. The separate named workflow states the functional boundary exercised for each repository. The matrix does not measure maintainer adoption, production load, complete application behavior or hours saved.
 
 See [the recorded results](results.md) for coverage by repository and the onboarding comparison.
+
+## Fresh-checkout onboarding
+
+Run the starter against the 25 browser checkouts without installing upstream dependencies, building them, choosing a page or adding a fixture:
+
+```sh
+python3 benchmarks/adoption/first_run.py --work /tmp/tracegrove-first-run --jobs 3
+```
+
+For each repository, the runner starts its timer when the pinned checkout is ready. It calls plain `init` and `test`, independently verifies the healthy bundle, substitutes a maintenance page at the detected entry, repeats `test`, and verifies the failed bundle. A control counts only when the browser received HTTP 200 and its title check observed the planted title. The timer includes both verification processes. An upstream build prerequisite appears as a blocked row and makes the command exit nonzero. Supply `--repo owner/name` to run one case or `--cli /path/to/cli/main.js` to compare package versions. Every invocation needs a fresh work directory.
+
+On the 0.8.0 packed CLI, 20 of 25 raw checkouts passed and rejected the wrong page on the first attempt. A clean serial replay of cubic-bezier after a browser timeout brought that count to 21. The baseline passed 12 on the same machine. Among the nine newly passing repos, the median successful attempt took 20.2 seconds from checkout-ready to a verified wrong-page rejection. The four remaining checkouts needed upstream builds. Bliss, html2canvas, JSONEditor and mathjs all passed their configured workflows after building and rejected the wrong-page control.
+
+The [0.8.0 first-run results](first-run-results.json) list the detected page, outcome, timing and evidence manifest hashes for each checkout. The [configured functional defect results](functional-results.md) exercise changes to the underlying application behavior.

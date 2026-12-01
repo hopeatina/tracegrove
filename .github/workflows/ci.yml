@@ -187,6 +187,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -195,16 +196,22 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
-        with:
-          name: npm-package
-          path: ${{ runner.temp }}/npm-package
+      - name: Retrieve the tarball produced by this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name npm-package --dir "$RUNNER_TEMP/npm-package"
       - run: npm install --global npm@11.19.1
       - name: Publish the verified tarball and confirm the public latest tag
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           version=$(node -p 'require("./package.json").version')
+          title=${RELEASE_MESSAGE%%$'\n'*}
+          if [[ "$title" != "Release tracegrove@$version" && "$title" != "Release tracegrove@$version "* ]]; then
+            echo "Release title and package version differ."
+            exit 1
+          fi
           archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
           integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
           if [ "$(npm view "tracegrove@$version" dist.integrity 2>/dev/null)" != "$integrity" ]; then

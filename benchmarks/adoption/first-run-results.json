@@ -1,0 +1,329 @@
+{
+  "environment": {
+    "package": "tracegrove@0.8.0",
+    "baselineCommit": "b9a67774564c9cec273b092a00fb2393bdb68ff8",
+    "distJavaScriptSha256": "39b61fc2e714648d33f1269465cd69f2c29a07f3cec476616a732c7cf35d88b4",
+    "node": "22.22.2",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.79 (Debian headless shell)",
+    "ffmpeg": "7.1.5",
+    "concurrency": 3,
+    "timing": "Elapsed seconds from pinned checkout ready through init, healthy test and verification, page substitution, failing test and verification. Excludes checkout, installing tools and worker queue time."
+  },
+  "summary": {
+    "repositories": 25,
+    "baselinePassed": 12,
+    "candidatePassed": 21,
+    "wrongPagesCaught": 21,
+    "newlyPassing": 9,
+    "newlyPassingMedianSecondsToVerifiedWrongPage": 20.176,
+    "firstAttemptWrongPagesCaught": 20,
+    "serialReplays": 1,
+    "configuredAfterUpstreamBuildPassed": 4
+  },
+  "repositories": {
+    "bgrins/spectrum": {
+      "upstreamCommit": "101b05c1d977fbc529ae4c3b6865b1f7ab70c6e0",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Spectrum - The No Hassle jQuery Colorpicker",
+      "healthyManifest": "08d00177378b911ddfa6e507403b58e2a5ebc8b2e895b3f7c0b385681a4cf9f9",
+      "wrongPageManifest": "7611e7971dc9fa512259799c2de32dec4953a127b9793ac05c7ba3f40bcc3ea6",
+      "secondsToVerifiedHealthy": 12.05,
+      "secondsToVerifiedWrongPage": 23.087
+    },
+    "bigskysoftware/htmx": {
+      "upstreamCommit": "51c3e67bcedc5568b2a968b079888f13aedf4eb7",
+      "entry": "test/manual/aborting-request.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "passed",
+      "expectedTitle": "Aborting Request Event Test",
+      "healthyManifest": "1b229bc0f7e83746069f11f476c1c9cad7f96704d0e1930dc02103db72c0df71",
+      "wrongPageManifest": "c0067c037589de483f67d9ea778386d2f8a1fede9c3ac2efeda6be2c0a379536",
+      "secondsToVerifiedHealthy": 7.707,
+      "secondsToVerifiedWrongPage": 20.176
+    },
+    "CodeSeven/toastr": {
+      "upstreamCommit": "50092cc604850a16c985520b63df184d3e0b4086",
+      "entry": "demo.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "toastr examples",
+      "healthyManifest": "1c884cbd3303178c37aeb132c534de5ff77144178dedf08059d6053ca4d6bdb7",
+      "wrongPageManifest": "9322e6a156852df8ad3606ab28338007e06f01f6c40785ea6d8a06166bffc0d0",
+      "secondsToVerifiedHealthy": 7.49,
+      "secondsToVerifiedWrongPage": 21.202
+    },
+    "doublespeakgames/adarkroom": {
+      "upstreamCommit": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
+      "entry": "index.html",
+      "baseline": "blocked",
+      "candidate": "passed",
+      "expectedTitle": "A Dark Room",
+      "healthyManifest": "d85292f5a21f9c0555677edfdb995dee015202ed2123fadefce5289f2a8bb10f",
+      "wrongPageManifest": "77aeb0add4a2741ce587fd0e692e68a0be28a518b006fd4d9ff8e7d99d73dfa1",
+      "secondsToVerifiedHealthy": 9.312,
+      "secondsToVerifiedWrongPage": 22.091
+    },
+    "fengyuanchen/viewerjs": {
+      "upstreamCommit": "b6ddf87b94b9e466409aa955e2991f99a84c5d7c",
+      "entry": "docs/index.html",
+      "baseline": "blocked",
+      "candidate": "passed",
+      "expectedTitle": "Viewer.js",
+      "healthyManifest": "029e2ab1221744a6b81942eed49c88f13f9b8161170ee2d02d0d9575c87d4d07",
+      "wrongPageManifest": "0e508755bd569942e00f0bc5828812f6bd99c0e2bc6e1e19f668fc3b3759ab7a",
+      "secondsToVerifiedHealthy": 6.889,
+      "secondsToVerifiedWrongPage": 18.726
+    },
+    "gabrielecirulli/2048": {
+      "upstreamCommit": "478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "2048",
+      "healthyManifest": "3a1c9feee99338d2477169a917675bfeca241d97d26927db26580d4e4375aa76",
+      "wrongPageManifest": "e591f1ee1d200cc4970da1d55db7151bfd8cc20dd57d6fd9dd6c0a7bf75ef5df",
+      "secondsToVerifiedHealthy": 9.675,
+      "secondsToVerifiedWrongPage": 20.976
+    },
+    "hextris/hextris": {
+      "upstreamCommit": "3f4847dc8fd7dab3d1c87e6324b9159d92fbd396",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Hextris",
+      "healthyManifest": "88052188780dfdabedf8222c86c30726761dfcb108d8735aa9d51fc0aa30976c",
+      "wrongPageManifest": "dfe08e4a414e9bb228e13f1d318f9f1dff064b2688bfb3e3daf5d6b1ce1e25d9",
+      "secondsToVerifiedHealthy": 10.127,
+      "secondsToVerifiedWrongPage": 23.101
+    },
+    "jackmoore/autosize": {
+      "upstreamCommit": "1e0229b9bb9f51c2b6a2756d901a023b475fa950",
+      "entry": "example/index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Simple Autosize for textareas",
+      "healthyManifest": "ab8561b9729112025df1b2942be401723ab89e268592065e309a8157843ccfd7",
+      "wrongPageManifest": "3903aaf5c61fef13d4f7499715a4694ca278bb7e92f5d36ae4d50b399f8fb03c",
+      "secondsToVerifiedHealthy": 9.705,
+      "secondsToVerifiedWrongPage": 23.005
+    },
+    "jackmoore/colorbox": {
+      "upstreamCommit": "d6490ea29cfe6ce80908011b52d5aff58114facc",
+      "entry": "example1/index.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "passed",
+      "expectedTitle": "Colorbox Examples",
+      "healthyManifest": "ea0fedd3d92bcddcbaee5236cd96116ac312fef32a72b9b0c9254b8d7e9b24cf",
+      "wrongPageManifest": "c53db69215093ea9ba6517449528148f560c5bbece960424647e26b38b8c9d75",
+      "secondsToVerifiedHealthy": 10.259,
+      "secondsToVerifiedWrongPage": 23.241
+    },
+    "jackmoore/zoom": {
+      "upstreamCommit": "13eed6ebaf8976ede2f32258acf9086d26ed5a78",
+      "entry": "demo.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "jQuery Zoom Demo",
+      "healthyManifest": "faf7e60dc67ffd274e5ad81ac46dd02cdef84bb51725760bf736d355253e8be9",
+      "wrongPageManifest": "1bc956570549e06d75ca2ed1694faddc9120b226baf2f4f3a0b15cb8aa9852a0",
+      "secondsToVerifiedHealthy": 7.65,
+      "secondsToVerifiedWrongPage": 21.887
+    },
+    "jakesgordon/javascript-breakout": {
+      "upstreamCommit": "eed59e2affa9423b93d2ac8ff93061bb88b33284",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Javascript Breakout",
+      "healthyManifest": "0c230494b8c5f8ae4679756a4bc769a380082179754ec6b05133f7075e571624",
+      "wrongPageManifest": "a0b5e3e00a1c6e700362071968e160206d66c3755ed23c26efcf71a93e4ffa3d",
+      "secondsToVerifiedHealthy": 10.484,
+      "secondsToVerifiedWrongPage": 21.347
+    },
+    "jakesgordon/javascript-tetris": {
+      "upstreamCommit": "e5c0c42f7dac0f3514a55eff656c6e22e95d68ed",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Javascript Tetris",
+      "healthyManifest": "3404ae90287247eede5630f4102a1078ece16b2c2ec5f52f52009d503fd7a50e",
+      "wrongPageManifest": "e2af589c970786c5b56a0b236e0e8efcf73f7a477dbe8e0bc451b067812cd8ac",
+      "secondsToVerifiedHealthy": 9.73,
+      "secondsToVerifiedWrongPage": 21.903
+    },
+    "jbt/markdown-editor": {
+      "upstreamCommit": "58aa8bfe18c5a30af2c6fb08221b00b841688dd9",
+      "entry": "index.html",
+      "baseline": "assertion_failed",
+      "candidate": "passed",
+      "expectedTitle": "Markdown Editor",
+      "healthyManifest": "245579b311aaf22a8c1cbacb3b660127a75d3c2d0b140b3f3699fe491c58bf12",
+      "wrongPageManifest": "dcddc9dc2218ae4bfab5c9633008d84f105a9ea8108e47d6715ab07c110d9aef",
+      "secondsToVerifiedHealthy": 9.376,
+      "secondsToVerifiedWrongPage": 22.846
+    },
+    "jeresig/jquery.hotkeys": {
+      "upstreamCommit": "f24f1da275aab7881ab501055c256add6f690de4",
+      "entry": "test-static-01.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "passed",
+      "expectedTitle": "",
+      "healthyManifest": "26632515c8edd8b20037971129837bf103432e3010ffdaab38ef88ce8a8b0dd0",
+      "wrongPageManifest": "20fb2652a6b5d85a0063baa8831ae52ea8e58cfbfa167d0a91f6c4bc0506fd93",
+      "secondsToVerifiedHealthy": 7.215,
+      "secondsToVerifiedWrongPage": 18.032
+    },
+    "josdejong/jsoneditor": {
+      "upstreamCommit": "85dfeee8129f2a47ca67d8475327f9e3716797d5",
+      "entry": "examples/01_basic_usage.html",
+      "baseline": "blocked",
+      "candidate": "blocked",
+      "reasons": [
+        "static_assets_missing"
+      ],
+      "configuredAfterUpstreamBuild": {
+        "installSeconds": 11.69,
+        "buildSeconds": 15.83,
+        "functionalWorkflowManifest": "f40b81ddac3822d76067f0a082b95bdf9ad813ed9155425eeeaacaaed2529596",
+        "wrongPageManifest": "240b810bcb0428933cc570f2c3aacf0086a648bc671e5c148b2440caee40b912"
+      }
+    },
+    "josdejong/mathjs": {
+      "upstreamCommit": "0f5c9095c38db71180a175990c73407db4a0db70",
+      "entry": "examples/browser/angle_configuration.html",
+      "baseline": "blocked",
+      "candidate": "blocked",
+      "reasons": [
+        "static_assets_missing"
+      ],
+      "configuredAfterUpstreamBuild": {
+        "installSeconds": 7.8,
+        "buildSeconds": 1.17,
+        "functionalWorkflowManifest": "17e448f1ce7fa677d8ee310751c520f858fb99718244a0b87e8bfaa2e587974e",
+        "wrongPageManifest": "28315507d55aee6b686c984665c8cd0d943fc91a7c49c0ed95c16f7af9705aa4"
+      }
+    },
+    "jquery/jquery-ui": {
+      "upstreamCommit": "dcf10556bbcfdf3e10e3ea30966482e201191411",
+      "entry": "demos/index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "jQuery UI Demos",
+      "healthyManifest": "e3d0cdf65a58a9e8162383337ccf1e499076d8160278337bd2b21cc5f011e5d8",
+      "wrongPageManifest": "dc5d593431b7bf2050084914d3104b644e120676946f067708150a2350827c0c",
+      "secondsToVerifiedHealthy": 8.291,
+      "secondsToVerifiedWrongPage": 20.616
+    },
+    "LeaVerou/bliss": {
+      "upstreamCommit": "497bd7b9c21774e5c154209a45d8ceb168715e03",
+      "entry": "index.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "blocked",
+      "reasons": [
+        "static_assets_missing"
+      ],
+      "configuredAfterUpstreamBuild": {
+        "installSeconds": 10.61,
+        "buildSeconds": 1.08,
+        "functionalWorkflowManifest": "d5d37ea4c18504ba8e1689d82c81c82ed3f89761b8586c30dac44ac2a80cfd72",
+        "wrongPageManifest": "906b69c0e67bc5887fdc19390500a2fa47dd41bd04896f07b82b31ce05b834d8"
+      }
+    },
+    "LeaVerou/css3patterns": {
+      "upstreamCommit": "98adf4d231ee9f50be2b9713cbb210606385732f",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "CSS3 Patterns Gallery",
+      "healthyManifest": "00269c1ec76c2e1278f65332c1f9ad8b918087115cf75d03c52dda8e99ff395f",
+      "wrongPageManifest": "1d28704943dd039a613e6af4c0130a71d84881c3d23b3d2a5b7d0c9870e94159",
+      "secondsToVerifiedHealthy": 20.435,
+      "secondsToVerifiedWrongPage": 34.333
+    },
+    "LeaVerou/cubic-bezier": {
+      "upstreamCommit": "a95f0a4674ef56eb760e0413276dc13d9a70f2fa",
+      "entry": "index.html",
+      "baseline": "assertion_failed",
+      "candidate": "passed",
+      "expectedTitle": "cubic-bezier.com",
+      "healthyManifest": "942c3cbb7306742bee573917a787d1a0ae4798d0ce8af12565ea2113b3350f9a",
+      "wrongPageManifest": "96309623b336f7af876a4702595e028f8720bd87bfd9c5c8e8569bcc88b8f7d4",
+      "secondsToVerifiedHealthy": 6.123,
+      "secondsToVerifiedWrongPage": 15.189,
+      "firstAttempt": {
+        "healthyOutcome": "inconclusive",
+        "controlOutcome": null,
+        "healthyManifest": "c6c881cc2f3491902ef6301e23f5e9381b56b9ea9b0e8e92e100d23f19ae03ec",
+        "controlManifest": null,
+        "healthySeconds": 16.614,
+        "controlSeconds": null,
+        "failure": [
+          "browser_timeout"
+        ]
+      },
+      "replayConcurrency": 1
+    },
+    "LeaVerou/prefixfree": {
+      "upstreamCommit": "cf4c0051cf54f353c1473b6a7733e931e51f8176",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Prefix free: Break free from CSS vendor prefix hell!",
+      "healthyManifest": "5f3a36e8f30e2317a427e0c71898b40c51bd26d2c3437bc3558bb2d5101f2b06",
+      "wrongPageManifest": "7a865ea54d83ebab1fea54226b736dc9425f71bccc68873ce5ef7fcc182beb33",
+      "secondsToVerifiedHealthy": 14.201,
+      "secondsToVerifiedWrongPage": 36.557
+    },
+    "lonekorean/highlight-within-textarea": {
+      "upstreamCommit": "8e16e3acea7af5733c6a3b671194199327e0a8b2",
+      "entry": "index.html",
+      "baseline": "passed",
+      "candidate": "passed",
+      "expectedTitle": "Highlight Within Textarea",
+      "healthyManifest": "60585f3151964a054911f258679b4e0872ee890b3ef3e85e9f376ac0f1659e2b",
+      "wrongPageManifest": "1c91aa4a4483657724da3dc58eeb6aa387230744e014c1d32e90a22f8ce44d1c",
+      "secondsToVerifiedHealthy": 10.295,
+      "secondsToVerifiedWrongPage": 23.303
+    },
+    "niklasvh/html2canvas": {
+      "upstreamCommit": "6020386bbeed60ad68e675fdcaa6220e292fd35a",
+      "entry": "examples/demo.html",
+      "baseline": "blocked",
+      "candidate": "blocked",
+      "reasons": [
+        "static_assets_missing"
+      ],
+      "configuredAfterUpstreamBuild": {
+        "installSeconds": 20.44,
+        "buildSeconds": 12.39,
+        "functionalWorkflowManifest": "24d2f0ab42289268279faf27058628c3e97a336b1fdea97890417c70dbeeab7f",
+        "wrongPageManifest": "9dca9fe9e71346a2d29e6887ded4a6437702400f3c778afa2bffff1fd8b184e7"
+      }
+    },
+    "SortableJS/Sortable": {
+      "upstreamCommit": "48b626bbc61afbb0f179730c1dd3cca3dcc8b788",
+      "entry": "index.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "passed",
+      "expectedTitle": "SortableJS",
+      "healthyManifest": "97b01cf4981cc942c728a4fe0106881d10890e324a6e63d127abdfc30b53b48c",
+      "wrongPageManifest": "1600f8c4741b8401bd3a104dae8e5d1c154298b4e30671e7ac32c9dc1a360410",
+      "secondsToVerifiedHealthy": 8.081,
+      "secondsToVerifiedWrongPage": 23.342
+    },
+    "zenorocha/clipboard.js": {
+      "upstreamCommit": "899378dee9681dcf4cb3d702c23a3f3cd9f473d8",
+      "entry": "demo/constructor-node.html",
+      "baseline": "infrastructure_failed",
+      "candidate": "passed",
+      "expectedTitle": "constructor-node",
+      "healthyManifest": "bd17e6dc9be2931e49636d9a4331ac58c0cd3809394175433788038e06596ead",
+      "wrongPageManifest": "c92601cfd18f3eaf2bacc31762bff31ed7fd7e9fd92d37c8bd33fcfe5605a61c",
+      "secondsToVerifiedHealthy": 7.922,
+      "secondsToVerifiedWrongPage": 20.072
+    }
+  }
+}

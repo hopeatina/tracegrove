@@ -1,0 +1,643 @@
+{
+  "package": {
+    "name": "tracegrove",
+    "version": "0.8.0",
+    "integrity": "sha512-6MwXSGN8SqEHZh9wOYV0jnPKUpYT7z928Q/2sNwvVd+lpoZt0PbjxtpwjMJVKUE2u9136bh8g5o12DOSNMwHig=="
+  },
+  "node": "22.22.2",
+  "chromium": "156.0.8078.79",
+  "firstPassJobs": 3,
+  "retryJobs": 1,
+  "repositories": [
+    {
+      "repo": "doublespeakgames/adarkroom",
+      "commit": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
+      "defect": "Double the wood cost of stoking the fire",
+      "expected": "stoke firewood1",
+      "observed": "stoke firewood2",
+      "attempts": [
+        {
+          "caught": false,
+          "elapsedSeconds": 14.496,
+          "healthy": {
+            "outcome": "infrastructure_failed",
+            "execution": "exec_dcfb1d02cd78021c",
+            "manifestSha256": "1b2ab76327474eec55fbd3fe4bfb09817954faee4b4830f59a756b3682c025d7",
+            "source": "2acd7df1711155faaaf3ffc8823ded9005169907d54d89d9ebf0c76eb5281359",
+            "verified": true,
+            "failure": {
+              "step": "browser_navigate_1",
+              "message": "browser_timeout (invalid_or_truncated_browser_observation)",
+              "observed": "browser_timeout"
+            }
+          }
+        },
+        {
+          "caught": true,
+          "elapsedSeconds": 21.067,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_7a0e1b72f8e0e392",
+            "manifestSha256": "bff7701aa5d1a9d18bfba43238d1c54be0570387e8ef2c0a8addbf207467b855",
+            "source": "2acd7df1711155faaaf3ffc8823ded9005169907d54d89d9ebf0c76eb5281359",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "stoke firewood1",
+              "observed": "stoke firewood1",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_a8edcf137f07e251",
+            "manifestSha256": "8c8c8af4587e51e10ca75dca5d117190a886aaf92edb970aeb25b55df03c4c71",
+            "source": "b29c7ee66f993f9072ac1d5789baf44bd7f7a0dd2d1f3e026e7df712c840e58d",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"stoke firewood2\", expected \"stoke firewood1\"",
+              "observed": "stoke firewood2"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "stoke firewood1",
+              "observed": "stoke firewood2",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "jbt/markdown-editor",
+      "commit": "58aa8bfe18c5a30af2c6fb08221b00b841688dd9",
+      "defect": "Show Markdown source in the preview instead of rendering it",
+      "expected": "New Document\n",
+      "observed": "# New Document",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 34.002,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_13c7b55868251654",
+            "manifestSha256": "4239b51e240e112b7024f1b526f38e90c3aa36fdae16a65e853b3e17931fceee",
+            "source": "d4ebf8b4ff32dcc75c948c17176c671bd584d2bbdad9d32ad64b43e2988cb02e",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_2",
+              "field": "browser.text",
+              "expected": "New Document\n",
+              "observed": "New Document\n",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_37cb26a2ed51d8f7",
+            "manifestSha256": "e52cdf34588c9ccf254a7a06e81447e8bd872bf25068af95704989930c0428c1",
+            "source": "099f45be6dec64137b15b5e26503390bf5c65be81a6574ff2c46c8a3932444a2",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_2",
+              "message": "browser.text is \"# New Document\", expected \"New Document\\n\"",
+              "observed": "# New Document"
+            },
+            "lastCheck": {
+              "step": "browser_read_2",
+              "field": "browser.text",
+              "expected": "New Document\n",
+              "observed": "# New Document",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "SortableJS/Sortable",
+      "commit": "48b626bbc61afbb0f179730c1dd3cca3dcc8b788",
+      "defect": "Apply a persisted sort order in reverse",
+      "expected": "ReviewDraft",
+      "observed": "DraftReview",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 35.353,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_796659e69565395e",
+            "manifestSha256": "d66b78cb312bd4048c994c93c3b2388de9ef3405c0313a5dbf03f0b8eb8bb6f5",
+            "source": "e1652f1356c38ea354a632580b03f4643f4ac489aa6c3bff2e5102531e8601d0",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_4",
+              "field": "browser.text",
+              "expected": "ReviewDraft",
+              "observed": "ReviewDraft",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_d88453f1c08fa7d0",
+            "manifestSha256": "711acbb1afac821f84556c2c1bcf763e6386096cb1d9a05d4d4cc91e3a1d2fe6",
+            "source": "9a8e8559de63ac77f8dbb5048399b925ff6d85c1472b276332cb00c07f8a8708",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_4",
+              "message": "browser.text is \"DraftReview\", expected \"ReviewDraft\"",
+              "observed": "DraftReview"
+            },
+            "lastCheck": {
+              "step": "browser_read_4",
+              "field": "browser.text",
+              "expected": "ReviewDraft",
+              "observed": "DraftReview",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "LeaVerou/cubic-bezier",
+      "commit": "a95f0a4674ef56eb760e0413276dc13d9a70f2fa",
+      "defect": "Ignore the coordinates in the bookmark",
+      "expected": "0,0,1,1",
+      "observed": "0,0,0,0",
+      "attempts": [
+        {
+          "caught": false,
+          "elapsedSeconds": 19.472,
+          "healthy": {
+            "outcome": "infrastructure_failed",
+            "execution": "exec_3810c0c13bad9d0f",
+            "manifestSha256": "e307f0286f3156e331c1b51088407f3ac27af76b94a54056283a3e141c66c0c2",
+            "source": "c8f576331a983189b7d09e20fcca9c867be37b94f10b32cb3bad618ec1c47dca",
+            "verified": true,
+            "failure": {
+              "step": "browser_navigate_1",
+              "message": "browser_timeout (invalid_or_truncated_browser_observation)",
+              "observed": "browser_timeout"
+            }
+          }
+        },
+        {
+          "caught": true,
+          "elapsedSeconds": 18.658,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_c05eac1d4d92d970",
+            "manifestSha256": "de59f5cd383649f4d21b5c48cb03a2973b9adbce435ff1632fa778712ea96ee5",
+            "source": "c8f576331a983189b7d09e20fcca9c867be37b94f10b32cb3bad618ec1c47dca",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_2",
+              "field": "browser.text",
+              "expected": "0,0,1,1",
+              "observed": "0,0,1,1",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_7db4ca247b917fcf",
+            "manifestSha256": "82d7d744dcc70f29f959c2f8026549f707bf32ad7c8b19a9198428775b21da98",
+            "source": "7760e49dd3f01c551d4f551c55f12da4842e75e15d558e2bd3519e15f4ed7b89",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_2",
+              "message": "browser.text is \"0,0,0,0\", expected \"0,0,1,1\"",
+              "observed": "0,0,0,0"
+            },
+            "lastCheck": {
+              "step": "browser_read_2",
+              "field": "browser.text",
+              "expected": "0,0,1,1",
+              "observed": "0,0,0,0",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "LeaVerou/bliss",
+      "commit": "497bd7b9c21774e5c154209a45d8ceb168715e03",
+      "defect": "Drop text when assigning DOM properties",
+      "expected": "Packed",
+      "observed": "",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 23.205,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_7f329274c1f183d4",
+            "manifestSha256": "9ea77f27dc81185e6c0d5dac0c7d2eb618040d94f8b647bdc15f13790bed2015",
+            "source": "4eb6c82082bbf1dc7361164e54ca86125bef0506d38111cfa476c22245fb97ca",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "Packed",
+              "observed": "Packed",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_79f6b5bc3064e290",
+            "manifestSha256": "bbf93fdbb6cbb35f1e3b6507febc3272783b1d38e4ae924418293516d07b8911",
+            "source": "a80285dc5600a5341bb008bf42bf7ef6b1ae4fb7a65e4a15d7c5c643906e4e6f",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"\", expected \"Packed\"",
+              "observed": ""
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "Packed",
+              "observed": "",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "jackmoore/colorbox",
+      "commit": "d6490ea29cfe6ce80908011b52d5aff58114facc",
+      "defect": "Label the modal dismissal button as a next action",
+      "expected": "close",
+      "observed": "next",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 27.65,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_df1351c70b9502e1",
+            "manifestSha256": "e6e8223eb4c9f7e21997d9a9c7cf47be0021dcee45e30ae5c3cf218a0371d94b",
+            "source": "15f1ac2cbf7b00b41cc10dbb2e8ab386b952032cec87e08173a46f524e265188",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "close",
+              "observed": "close",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_b0031c4abddc8cfe",
+            "manifestSha256": "e534b2ef99893cd0cc7b0d66942a7981713fa8d4b2a368dbec4f6002f308afc7",
+            "source": "26083a06918bbae42633d6f6c9f9f1347f8729e44c556972b722acf1ed6cc3d6",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"next\", expected \"close\"",
+              "observed": "next"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "close",
+              "observed": "next",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "zenorocha/clipboard.js",
+      "commit": "899378dee9681dcf4cb3d702c23a3f3cd9f473d8",
+      "defect": "Publish the operation name as the copied text",
+      "expected": "42",
+      "observed": "copy",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 24.511,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_69740708c35ba65f",
+            "manifestSha256": "2b4590beb805597253ec7c1efcc3099ca7f151605d61ec9231c072e532ae54f1",
+            "source": "51c8d3c0378687d2a93ee5f8e81221aa6414fba07a4b15d44b687495f6278501",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_5",
+              "field": "browser.text",
+              "expected": "42",
+              "observed": "42",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_785fbe44eb882a20",
+            "manifestSha256": "bb99a38ad61aadd12e2f03e9d8fce03efd79aa7935ceae0f6aa126d9d459cdfa",
+            "source": "cf548981e761e8535eddcb41672fae4f26200103534fbe2cefb624e51a45236f",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_5",
+              "message": "browser.text is \"copy\", expected \"42\"",
+              "observed": "copy"
+            },
+            "lastCheck": {
+              "step": "browser_read_5",
+              "field": "browser.text",
+              "expected": "42",
+              "observed": "copy",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "bigskysoftware/htmx",
+      "commit": "51c3e67bcedc5568b2a968b079888f13aedf4eb7",
+      "defect": "Serve stale content in a successful body swap",
+      "expected": "A New Body, should still have a red border",
+      "observed": "Stale response",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 25.708,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_2d2a05a6659b057d",
+            "manifestSha256": "20d58e316f2bcf2e32de0640867234d4c0161681b0708592aebe120f9f80ac5e",
+            "source": "4361848725d0cbab2527a36df23a5863663001772d60bdf45c11d46672a178de",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "A New Body, should still have a red border",
+              "observed": "A New Body, should still have a red border",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_86e7a9c8ea4e6e4a",
+            "manifestSha256": "62e164902a1b662ed9dc9907cfdfdeccd01218ad2951441cb1fb9b255a806d1c",
+            "source": "843b4b086aa98f2dc8b38b5f0104bb19558617eb4728d99326ce1d78403bfa72",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"Stale response\", expected \"A New Body, should still have a red border\"",
+              "observed": "Stale response"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "A New Body, should still have a red border",
+              "observed": "Stale response",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "fengyuanchen/viewerjs",
+      "commit": "b6ddf87b94b9e466409aa955e2991f99a84c5d7c",
+      "defect": "Number the first gallery image from zero",
+      "expected": "Cuo Na Lake (1/9)",
+      "observed": "Cuo Na Lake (0/9)",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 29.691,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_fcc0b5472e9237b8",
+            "manifestSha256": "fe71b8698e778315091d0f584f940f9bab342a697abd04ca7ee3244a33ad2a77",
+            "source": "2f0eba236340de1596ec1384776e33f943155ac808cdf665f33af09beb1d29c3",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_5",
+              "field": "browser.text",
+              "expected": "Cuo Na Lake (1/9)",
+              "observed": "Cuo Na Lake (1/9)",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_623cda9f9e41e1de",
+            "manifestSha256": "2bde72f4f7ff76706e4686dd9cf797ad52ba4ef5ffcaf422ad8d4be5b0d21643",
+            "source": "d0bf1010e083be613722eb69532d11b1d904bdd696e0412a7ae57ddca5ee3ccf",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_5",
+              "message": "browser.text is \"Cuo Na Lake (0/9)\", expected \"Cuo Na Lake (1/9)\"",
+              "observed": "Cuo Na Lake (0/9)"
+            },
+            "lastCheck": {
+              "step": "browser_read_5",
+              "field": "browser.text",
+              "expected": "Cuo Na Lake (1/9)",
+              "observed": "Cuo Na Lake (0/9)",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "josdejong/jsoneditor",
+      "commit": "85dfeee8129f2a47ca67d8475327f9e3716797d5",
+      "defect": "Switch back to tree when the user selects form",
+      "expected": "Form ▾",
+      "observed": "Tree ▾",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 76.555,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_9d525de47b3e8145",
+            "manifestSha256": "c061d4d1fc6e2ec2b001516ca37814e37dc5d56175e246607fbb1006e5a89503",
+            "source": "d74b18e485f6a8535c010cca3379b3f576206c3dc166e69c53741f57626f28f6",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_4",
+              "field": "browser.text",
+              "expected": "Form ▾",
+              "observed": "Form ▾",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_045550063fd2a10d",
+            "manifestSha256": "5e11513480aff01320ee748a19f54b64564494557f8ef519805e9856a83464b7",
+            "source": "47483d1165ffd4ee31958d7a323fc48f82f254fefd35b838a70dd260fd3f47a0",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_4",
+              "message": "browser.text is \"Tree ▾\", expected \"Form ▾\"",
+              "observed": "Tree ▾"
+            },
+            "lastCheck": {
+              "step": "browser_read_4",
+              "field": "browser.text",
+              "expected": "Form ▾",
+              "observed": "Tree ▾",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "josdejong/mathjs",
+      "commit": "0f5c9095c38db71180a175990c73407db4a0db70",
+      "defect": "Add one to the result of evaluating the expression",
+      "expected": "42",
+      "observed": "43",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 31.912,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_0c55541376bbedb7",
+            "manifestSha256": "408d1c9297e36192614f5ec3e6c441894eee8aff2400ee22db7c36fc86f33aba",
+            "source": "e7d6a3b46748dbe7ed6dac3fa6f65a7ea4d4a54ba796aaa61fed7abaabd4e130",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "42",
+              "observed": "42",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_a15167340c563cdf",
+            "manifestSha256": "979cff9d23ecb64a0671cd786b09e1bf8da13cb67c45b028caeaa7d16c58d4bc",
+            "source": "770109688e1c26b875766cc2415a9d6e27f6467fefa68e7a558662a5960ac4f2",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"43\", expected \"42\"",
+              "observed": "43"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "42",
+              "observed": "43",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "jeresig/jquery.hotkeys",
+      "commit": "f24f1da275aab7881ab501055c256add6f690de4",
+      "defect": "Normalize the pressed character to the wrong case",
+      "expected": "Review opened",
+      "observed": "Waiting",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 20.83,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_2dd76ef4f41cee3d",
+            "manifestSha256": "e93d6d39242382585f84a37515ba0d31d9b98bec7c3be92f89e5f9ce1e8b0cd5",
+            "source": "3e8a098e28d65d97791d5804d2f261ff5c64c1ef30257ca025822a39f13addf8",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "Review opened",
+              "observed": "Review opened",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_b1e7acfe8a2e3d44",
+            "manifestSha256": "cf32202cb7c8d00e14870979376ab86781c0cc3b6da0fcb2d3474bdc270da549",
+            "source": "95afbcd046662b57f3ef4ed8321b3d5791c2a7d43966723db4c04c81c1276acd",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"Waiting\", expected \"Review opened\"",
+              "observed": "Waiting"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "Review opened",
+              "observed": "Waiting",
+              "held": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "repo": "niklasvh/html2canvas",
+      "commit": "6020386bbeed60ad68e675fdcaa6220e292fd35a",
+      "defect": "Paint element backgrounds black during canvas export",
+      "expected": "22,100,49,255",
+      "observed": "0,0,0,255",
+      "attempts": [
+        {
+          "caught": true,
+          "elapsedSeconds": 57.366,
+          "healthy": {
+            "outcome": "passed",
+            "execution": "exec_57e737b64931f8da",
+            "manifestSha256": "f2a7c21a04e988b51a15c3e0048c5d66e3cb9b1c549fea8a9e73dc0a3ddae7d3",
+            "source": "79839ee0caf2afc33941b528e3d45f1abcdefa5644ebfa25e3558531da227444",
+            "verified": true,
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "22,100,49,255",
+              "observed": "22,100,49,255",
+              "held": true
+            }
+          },
+          "broken": {
+            "outcome": "assertion_failed",
+            "execution": "exec_591782d3c9bc7d64",
+            "manifestSha256": "ab8167aa162bc707fc6e230f4b684ec7923b2c8d17e65b7c43153766483929a7",
+            "source": "2b6d84f39847c84f7fbeb6cb43438ace1fe17a50ba853f749970f17e3ae942e4",
+            "verified": true,
+            "failure": {
+              "step": "browser_read_3",
+              "message": "browser.text is \"0,0,0,255\", expected \"22,100,49,255\"",
+              "observed": "0,0,0,255"
+            },
+            "lastCheck": {
+              "step": "browser_read_3",
+              "field": "browser.text",
+              "expected": "22,100,49,255",
+              "observed": "0,0,0,255",
+              "held": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
