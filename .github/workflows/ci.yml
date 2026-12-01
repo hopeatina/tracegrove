@@ -40,6 +40,13 @@ jobs:
       - run: npm run verify
       - run: npm run test:conformance
       - run: npm run build
+      - name: Install and exercise the npm release tarball
+        run: node scripts/release-smoke.mjs "$RUNNER_TEMP/npm-package"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package/*.tgz
+          if-no-files-found: error
       - name: README first-use journey and verified cleanup
         id: readme-onboarding
         run: npm run test:onboarding
@@ -167,3 +174,47 @@ jobs:
           name: container-qualification
           path: artifacts/qa/container-*
           if-no-files-found: error
+
+  publish:
+    needs: [verify, containers]
+    if: >-
+      ${{ !cancelled() && needs.verify.result == 'success' &&
+          (needs.containers.result == 'success' || needs.containers.result == 'skipped') &&
+          github.event_name == 'push' && github.ref == 'refs/heads/codex/bootstrap' &&
+          startsWith(github.event.head_commit.message, 'Release tracegrove@') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package
+      - run: npm install --global npm@11.19.1
+      - name: Publish the verified tarball and confirm the public latest tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          if [ "$(npm view "tracegrove@$version" dist.integrity 2>/dev/null)" != "$integrity" ]; then
+            npm publish "$archive" --provenance --access public --tag latest
+          fi
+          for attempt in {1..8}; do
+            if [ "$(npm view tracegrove@latest dist.integrity --prefer-online)" = "$integrity" ]; then
+              echo "Verified tracegrove@$version at latest with integrity $integrity"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1

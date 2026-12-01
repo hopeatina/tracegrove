@@ -53,3 +53,9 @@ New surfaces, hosts, framework presets, credential sources, evidence importers a
 Keep them focused, describe the user-visible change, and include the commands you ran. By contributing, you agree your contribution is licensed under the [Apache License 2.0](LICENSE).
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security issues, see [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+## Publishing to npm
+
+From a clean checkout of the release commit on Node 22, run `npm ci`, `npm run build` and `node scripts/release-smoke.mjs`. The smoke test installs the tarball into an empty project, catches a dropped booking, and independently verifies both the healthy and failing evidence bundles. It prints the tested tarball path and integrity hash. Publish those exact bytes with `npm publish <tarball> --tag latest --access public`. Confirm `npm view tracegrove@latest version dist.integrity` matches the release version and tested hash.
+
+CI also retains this tarball as the `npm-package` artifact. To release it from GitHub, start the default-branch merge commit title with `Release tracegrove@<version>`. The publish job runs after verification and checks the public `latest` integrity. Configure npm trusted publishing for `hopeatina/tracegrove`, workflow `ci.yml`, with direct publication enabled, or set the repository’s `NPM_TOKEN` publishing credential.

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Deadline } from '../../core/deadline.ts';
 import { readBoundedFile } from '../../core/boundedFile.ts';
+import { DocumentTitleReader } from './documentTitle.ts';
 import { browserLocator } from './locator.ts';
 import { BrowserCommand, BrowserObservation, BrowserNetworkObservation } from '../../protocol/schemas/browser.ts';
 import { BrowserRequestPolicy } from './requestPolicy.ts';
@@ -17,6 +18,7 @@ export class BrowserStepError extends Error {
 export class BrowserDriver {
   private closing: Promise<void> | undefined;
   private busy = false;
+  private readonly titles = new DocumentTitleReader();
   private latestFrameAt = 0;
   private onFrame: ((timestamp: number) => void) | undefined;
   private constructor(
@@ -191,9 +193,11 @@ export class BrowserDriver {
       if (command.kind === 'navigate') {
         const url = new URL(command.path, this.origin);
         if (url.origin !== this.origin || url.username || url.password) throw new BrowserStepError('origin_not_admitted');
-        status = (await this.page.goto(url.href, { timeout, waitUntil: 'domcontentloaded' }))?.status() ?? null;
+        const response = await this.page.goto(url.href, { timeout, waitUntil: 'domcontentloaded' });
+        this.titles.navigate(response);
+        status = response?.status() ?? null;
       } else if (command.kind === 'read' && command.target.by === 'document') {
-        const value = await this.page.title();
+        const value = await this.titles.read(this.page, command.target.name);
         text = value.slice(0, 8192); textTruncated = value.length > 8192;
       } else {
         if (command.target.by === 'document') throw new BrowserStepError('browser_operation_failed');

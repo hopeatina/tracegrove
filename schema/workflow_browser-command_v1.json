@@ -254,7 +254,10 @@
                   "type": "string"
                 },
                 "name": {
-                  "const": "title",
+                  "enum": [
+                    "title",
+                    "responseTitle"
+                  ],
                   "type": "string"
                 }
               },

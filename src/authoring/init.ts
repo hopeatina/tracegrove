@@ -3,8 +3,10 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlin
 import { join, relative, sep } from 'node:path';
 import { Blocked } from '../core/errors.ts';
 import { stringify } from 'yaml';
+import { discoverStatic } from './discoverStatic.ts';
 import { staticPage, pageRoute } from './staticPage.ts';
 import { ADAPTERS } from './schema.ts';
+import { staticBuildRecovery } from './staticBuild.ts';
 import { CONFIG_FILE, STATE_DIR, configInDirectory } from './compile.ts';
 
 type Adapter = typeof ADAPTERS[number];
@@ -40,30 +42,40 @@ export function detect(root: string): Detection {
     if (flask && !/fastapi/i.test(pyDeps)) return { adapter: 'flask', entry: 'app:app', sources: ['**/*.py'], reason: 'Flask dependency found; set app.entry to module:app' };
     if (/fastapi/i.test(pyDeps) || existsSync(join(root, 'main.py'))) return { adapter: 'fastapi', entry: 'app.main:app', sources: ['**/*.py'], reason: 'fastapi dependency found; set app.entry to module:app' };
   }
-  const examplePage = ['index.html', 'demo.html', 'example/index.html', 'examples/index.html', 'demo/index.html', 'demos/index.html', 'docs/index.html'].find(path => existsSync(join(root, path)));
   const staticEntry = (entry: string): Detection => ({ adapter: 'static', entry, sources: [], reason: `found a browser entry in ${entry}` });
   const pkgText = read(join(root, 'package.json'));
   if (pkgText) {
-    let pkg: { main?: string; scripts?: Record<string, string> } = {};
+    let pkg: { main?: string; browser?: unknown; scripts?: Record<string, string> } = {};
     try { pkg = JSON.parse(pkgText); } catch { /* fall through */ }
-    const start = /^node (?:\.\/)?([\w/-]+\.(?:c?js|mjs))$/.exec(pkg.scripts?.start ?? '')?.[1];
-    if (start && /process\.env\.PORT\b/.test(read(join(root, start)))) {
+    const startScript = pkg.scripts?.start;
+    const start = /^node (?:\.\/)?([\w/-]+\.(?:c?js|mjs))$/.exec(startScript ?? '')?.[1];
+    const startSource = start ? read(join(root, start)) : '';
+    if (start && /process\.env\.PORT\b/.test(startSource)) {
       return { adapter: 'node', entry: start, sources: ['**/*.{js,mjs,cjs,ts}'], reason: `start script runs ${start} on the assigned port` };
     }
-    if (pkg.scripts?.start) return { adapter: 'command', run: 'npm start', sources: ['src/**', 'server/**', '*.{js,mjs,cjs,ts}'], reason: 'package.json has a start script' };
-    // package.json `main` often names a build output that does not exist yet; only trust it when the file is there.
+    // A root-only static preview server is interchangeable with the attested static host.
+    const preview = /\.use\(\s*express\.static\(\s*['"]\.['"]\s*\)\s*\)/.test(startSource)
+      && (startSource.match(/\.(?:use|get|post|put|patch|delete|all|route)\s*\(/g) ?? []).length === 1;
+    const startCommand: Detection = { adapter: 'command', run: 'npm start', sources: ['src/**', 'server/**', '*.{js,mjs,cjs,ts}'], reason: 'package.json has a start script' };
+    // Keep real server starts. Watchers and browser libraries often start a development tool instead.
+    const sampleTooling = startScript && (/\bwatch\b/.test(startScript) || (pkg.browser && /(?:^|\s)(?:\.\/)?tests?\//.test(startScript)));
+    if (startScript && !preview && !sampleTooling) return startCommand;
     const declared = pkg.main && existsSync(join(root, pkg.main)) ? pkg.main : undefined;
     const found = declared ?? ['server.js', 'index.js', 'app.js', 'src/server.js', 'src/index.js'].find((f) => existsSync(join(root, f)));
-    if (examplePage) {
-      const declaredAsset = declared?.replace(/^\.\//, '');
-      const demoOfLibrary = examplePage !== 'index.html' && declared && !/(^|\/)(app|server|index)\.[cm]?js$/.test(declared) && !/\.listen\s*\(/.test(read(join(root, declared)));
-      if (!found || demoOfLibrary || (declaredAsset && staticPage(root, examplePage).assets.includes(declaredAsset))) return staticEntry(examplePage);
+    const page = discoverStatic(root, pkg.main);
+    if (page) {
+      const included = found && page.assets.includes(found.replace(/^\.\//, ''));
+      const server = found && (/\.(?:listen|createServer)\s*\(/.test(read(join(root, found))) || /(^|\/)(app|server)\.[cm]?js$/.test(found));
+      const namedLibrary = pkg.main && !/(^|\/)(app|server|index)\.[cm]?js$/.test(pkg.main);
+      if (preview || included || (!server && (!found || namedLibrary || sampleTooling))) return staticEntry(page.file);
     }
+    if (startScript) return startCommand;
     const entry = found ?? 'server.js';
     const reason = declared ? `package.json main ${entry}` : found ? `found ${entry}${pkg.main ? ` (package.json main ${pkg.main} does not exist)` : ''}` : `no entry file found; set app.entry (guessed ${entry})`;
     return { adapter: 'node', entry, sources: ['**/*.{js,mjs,cjs,ts}'], reason };
   }
-  if (examplePage) return staticEntry(examplePage);
+  const page = discoverStatic(root);
+  if (page) return staticEntry(page.file);
   return { adapter: 'command', run: 'echo "set app.run in tracegrove.config.yaml" && exit 1', sources: ['**/*'], reason: 'no framework detected' };
 }
 
@@ -134,7 +146,7 @@ Environments (local, docker, staging, production; see docs/environments.md):
 
 const HEALTH_FLOW = `title: The app is up and answers its health check\ntags: [smoke]\nsteps:\n  - name: health\n    GET: /health\n    as: none\n    expect: 200\n`;
 
-export function initProject(root: string, options: { force?: boolean; staticEntry?: string; expectedTitle?: string } = {}): { files: string[]; detection: Detection; snippet: string; missingAssets?: string[]; externalAssetOrigins?: string[] } {
+export function initProject(root: string, options: { force?: boolean; staticEntry?: string; expectedTitle?: string } = {}): { files: string[]; detection: Detection; snippet: string; buildRecovery?: string; missingAssets?: string[]; externalAssetOrigins?: string[] } {
   const configPath = join(root, CONFIG_FILE);
   const existing = configInDirectory(root);
   if (existing && existing !== configPath) throw new Blocked([{ code: 'config_exists', detail: existing, owner: 'operator', action: 'edit the existing TypeScript config; init does not replace another format' }]);
@@ -152,11 +164,14 @@ export function initProject(root: string, options: { force?: boolean; staticEntr
   if (d.adapter === 'django') appLines.push('  # point DATABASES at os.environ["TRACEGROVE_DATA_DIR"] for a fresh database per run');
   const config = `# tracegrove: ${d.reason}\nproject: ${(root.split(sep).pop() ?? 'app').replace(/[^A-Za-z0-9_-]/g, '-').replace(/^[^A-Za-z]+/, '') || 'app'}\napp:\n${appLines.join('\n')}\npersonas:\n  user: { subject: alice${page ? ', inputMode: pointer' : ''} }\n  stranger: { subject: bob }\n`;
   const flowDir = join(root, 'tracegrove');
+  const checkResponseTitle = page && options.expectedTitle === undefined && page.hasScriptedTitle();
   const flow = page ? stringify({
     title: 'The selected page opens in a browser', tags: ['smoke'], as: 'none',
     browser: { allowPaths: ['/'], allowMethods: ['GET', 'HEAD'], maxActions: 256 },
     steps: [{ name: 'open the page', browser: { kind: 'navigate', path: pageRoute(page.file) }, expect: { status: 200 } },
-      { name: 'check the document title', browser: { kind: 'read', target: { by: 'document', name: 'title' } }, expect: { text: options.expectedTitle ?? page.title } }],
+      { name: checkResponseTitle ? 'check the served HTML title' : 'check the document title',
+        browser: { kind: 'read', target: { by: 'document', name: checkResponseTitle ? 'responseTitle' : 'title' } },
+        expect: { text: options.expectedTitle ?? page.title } }],
   }) : HEALTH_FLOW;
   mkdirSync(flowDir, { recursive: true });
   writeFileSync(configPath, config);
@@ -172,5 +187,17 @@ export function initProject(root: string, options: { force?: boolean; staticEntr
     appendFileSync(gitignore, `${read(gitignore) && !read(gitignore).endsWith('\n') ? '\n' : ''}${STATE_DIR}/\n`);
     files.push(gitignore);
   }
-  return { files, detection: d, snippet: AUTH_SNIPPETS[d.adapter] + (page?.missing.length ? `\nMissing local assets: ${page.missing.join(', ')}. Build or supply these assets before checking dependent interactions.` : '') + (page?.externalOrigins.length ? `\nExternal scripts or stylesheets are outside local replay: ${page.externalOrigins.join(', ')}. Use a self-contained build for workflows that depend on them.` : ''), ...(page ? { missingAssets: page.missing, externalAssetOrigins: page.externalOrigins } : {}) };
+  if (!page) return { files, detection: d, snippet: AUTH_SNIPPETS[d.adapter] };
+  const buildRecovery = page.missingRequired.length ? staticBuildRecovery(root, page.file).action : undefined;
+  const notes = [AUTH_SNIPPETS[d.adapter]];
+  if (page.missing.length) {
+    notes.push(`Missing local assets: ${page.missing.join(', ')}. ${buildRecovery ?? 'Supply these assets before checking dependent interactions.'}`);
+  }
+  if (page.externalOrigins.length) {
+    notes.push(`External scripts or stylesheets are outside local replay: ${page.externalOrigins.join(', ')}. Use a self-contained build for workflows that depend on them.`);
+  }
+  return {
+    files, detection: d, snippet: notes.join('\n'), missingAssets: page.missing, externalAssetOrigins: page.externalOrigins,
+    ...(buildRecovery ? { buildRecovery } : {}),
+  };
 }

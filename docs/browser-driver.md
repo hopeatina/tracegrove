@@ -32,6 +32,13 @@ read visible text. Locators use exact roles, labels, or test IDs. Arbitrary
 scripts and selectors are not accepted. Observations contain browser facts;
 the driver does not decide whether a scenario passes.
 
+For a document read, `{ by: document, name: title }` reads the live tab title.
+`{ by: document, name: responseTitle }` reads the HTML title from the last explicit
+navigation's response. The static host supplies the uncompressed HTML and its
+content length. This read accepts up to 8 MiB. When `init` finds an inline or
+local script assigning `document.title`, its starter checks the response title.
+Use `--title` to assert a particular live title after the script runs.
+
 Each operation has a deadline. Cancellation or a failed mutating operation closes the
 context and browser before returning. Calls on one driver are serialized by
 rejecting concurrent operations. Closing is idempotent. A closure acknowledgement

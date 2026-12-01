@@ -10,7 +10,7 @@ export const BrowserLocator = z.discriminatedUnion('by', [
 export type BrowserLocator = z.infer<typeof BrowserLocator>;
 
 export const BrowserReadTarget = z.discriminatedUnion('by', [
-  z.object({ by: z.literal('document'), name: z.literal('title') }).strict(),
+  z.object({ by: z.literal('document'), name: z.enum(['title', 'responseTitle']) }).strict(),
   ...BrowserLocator.options.map(locator => locator.extend({ property: z.literal('value').optional() })),
 ]);
 

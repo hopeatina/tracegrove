@@ -52,12 +52,12 @@ Impact uses Grow's branch analysis, exact flow filenames and observed app reques
 From the web root, select the HTML file that users actually open. A shipped example or a built application can be the entry.
 
 ```sh
-tracegrove init --static demos/checkout.html
+tracegrove init
 tracegrove setup browsers
 tracegrove test
 ```
 
-TraceGrove starts a private loopback server and verifies the document response and rendered title in Chromium. It follows local HTML asset references and CSS URLs. The server checks each file against its admitted digest before serving it. Missing local scripts and stylesheets block the run. Initialization reports missing optional assets and the origins of external scripts and stylesheets. For a bundler with absolute asset paths, build first and initialize inside the published directory. A page that sets its title at runtime can specify its expected value with `--title "New Document"`.
+`init` looks for a runnable page in the project and its demo directories. To select one yourself, use `tracegrove init --static demos/checkout.html`. TraceGrove starts a private loopback server and verifies the response and page title in Chromium. It follows local HTML asset references and CSS URLs. The server checks each file against its admitted digest before serving it. Missing local scripts and stylesheets block the run. Initialization reports missing optional assets and the origins of external scripts and stylesheets. For a bundler with absolute asset paths, build first and initialize inside the published directory. For pages whose scripts assign `document.title`, the starter checks the title in the HTML response. Use `--title "New Document"` to check a particular live title instead.
 
 Use `app.sources` for runtime-loaded files such as chunks, translation JSON, linked example pages or a local CDN fallback. TraceGrove also resolves the HTML and CSS dependencies of explicitly included files. Up to 256 public files fit in one source attestation. A passing starter check covers page delivery and title. Add an interaction and assert the resulting state to cover application behavior.
 
