@@ -41,3 +41,5 @@ For each repository, the runner starts its timer when the pinned checkout is rea
 On the 0.8.0 packed CLI, 20 of 25 raw checkouts passed and rejected the wrong page on the first attempt. A clean serial replay of cubic-bezier after a browser timeout brought that count to 21. The baseline passed 12 on the same machine. Among the nine newly passing repos, the median successful attempt took 20.2 seconds from checkout-ready to a verified wrong-page rejection. The four remaining checkouts needed upstream builds. Bliss, html2canvas, JSONEditor and mathjs all passed their configured workflows after building and rejected the wrong-page control.
 
 The [0.8.0 first-run results](first-run-results.json) list the detected page, outcome, timing and evidence manifest hashes for each checkout. The [configured functional defect results](functional-results.md) exercise changes to the underlying application behavior.
+
+The same 0.8.0 candidate also passed all four backend workflows and caught a dropped FastAPI write and an incorrect Flask calculation. All eight backend bundles were independently verified. [Backend results](backend-release-results.json).

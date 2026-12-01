@@ -185,7 +185,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read
+      contents: write
       id-token: write
       actions: read
     steps:
@@ -200,10 +200,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name npm-package --dir "$RUNNER_TEMP/npm-package"
-      - run: npm install --global npm@11.19.1
-      - name: Publish the verified tarball and confirm the public latest tag
+      - name: Attach the tested tarball to a versioned GitHub release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           RELEASE_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           version=$(node -p 'require("./package.json").version')
@@ -212,6 +211,20 @@ jobs:
             echo "Release title and package version differ."
             exit 1
           fi
+          archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "tracegrove-$version.tgz" --dir "$RUNNER_TEMP/existing-release"
+            cmp "$archive" "$RUNNER_TEMP/existing-release/tracegrove-$version.tgz"
+          else
+            gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "TraceGrove $version" --generate-notes
+          fi
+      - run: npm install --global npm@11.19.1
+      - name: Publish the verified tarball and confirm the public latest tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
           archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
           integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
           if [ "$(npm view "tracegrove@$version" dist.integrity 2>/dev/null)" != "$integrity" ]; then
