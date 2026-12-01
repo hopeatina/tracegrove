@@ -84,7 +84,7 @@ steps:
 | Layer | What tracegrove supports |
 | --- | --- |
 | **How a flow drives the app** | HTTP requests · Chromium page actions with video · MCP tool calls · voice calls over RTVI (Pipecat) · HTTP chat · native background jobs |
-| **How the app is started** | Node, FastAPI and Django detected by `init` · any start command · Docker image · Docker Compose · an already deployed URL (preview, staging, production) |
+| **How the app is started** | Node, FastAPI, Flask, Django and static sites detected by `init` · any start command · Docker image · Docker Compose · an already deployed URL (preview, staging, production) |
 | **Services your app calls** | `standIns:` record every request to payments, email, calendars, CRMs and automation webhooks, and inject failures, stalls and webhook replays |
 | **Who is acting** | Named personas per flow (`as: intruder`); secrets from env vars, files, AWS Secrets Manager, 1Password or a test-persona broker, never written to disk |
 | **Where results go** | Local UI · `--json` / `--jsonl` for scripts and agents · a proof card on every pull request · a client-ready HTML handoff · an encrypted, sealed archive |
@@ -188,7 +188,7 @@ The call still sounds right. The readback from the clinic's own system is what f
 
 The bug command runs a healthy control and a second launch with the fault enabled. Its comparison page shows both call transcripts and both appointment reads. The JSON output names the sealed runs and the exact case, step, assertion and observations.
 
-For a static site or a library's browser demo, run `tracegrove init --static path/to/index.html`, `tracegrove setup browsers`, then `tracegrove test`. Flask apps can use a native `module:app` or factory entry. [Setup and workflow examples](docs/workflow-proof.md) · [Results on 29 external repositories](benchmarks/adoption/README.md).
+For a static site or a library’s browser demo, run `tracegrove init`, `tracegrove setup browsers`, then `tracegrove test`. To choose the page yourself, use `tracegrove init --static path/to/index.html`. Flask apps can use a native `module:app` or factory entry. [Setup and workflow examples](docs/workflow-proof.md) · [Results on 29 external repositories](benchmarks/adoption/README.md).
 
 On your own project, `tracegrove record` turns a local Chromium session into a verified flow. `tracegrove test --prove-faults` checks the flow against named defects. `tracegrove impact` uses a verified baseline to select PR cases and compares them with a full run. [Commands and examples](docs/workflow-proof.md).
 
@@ -246,7 +246,7 @@ steps:
     expect: { status: 403, absent: [note] }
 ```
 
-Each run starts your app with a fresh data folder and test identities, then cleans up. `init` supports Node, FastAPI and Django apps today. Your app needs a test-only way to accept those identities; [Getting started](docs/getting-started.md) shows how.
+Each run starts your app with a fresh data folder and test identities, then cleans up. `init` supports Node, FastAPI, Flask, Django and static browser apps. For authenticated service flows, your app needs a test-only way to accept those identities; [Getting started](docs/getting-started.md) shows how.
 
 
 <details>

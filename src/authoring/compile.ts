@@ -23,6 +23,7 @@ import { MCP_RUNNER_CAPABILITIES } from '../adapters/mcp/capabilities.ts';
 import { withStandIns } from '../adapters/standin/capabilities.ts';
 import { CONVERSATION_RUNNER_CAPABILITIES } from '../adapters/conversation/capabilities.ts';
 import { staticPage } from './staticPage.ts';
+import { staticBuildRecovery } from './staticBuild.ts';
 import { defaultSourceGlobs, expandSources } from './sources.ts';
 import { readAuthoringModule } from './module.ts';
 import { applicationLaunch } from './appLaunch.ts';
@@ -331,7 +332,13 @@ export function compileProject(configPath: string, options: CompileOptions = {})
     if (config.app.adapter === 'static') {
       const extras = config.app.sources ? expandSources(launchCwd, config.app.sources, extraSkip, true) : [];
       const page = staticPage(launchCwd, config.app.entry!, extras);
-      if (page.missingRequired.length) fail('static_assets_missing', `Missing local scripts or stylesheets: ${page.missingRequired.join(', ')}`, 'build the site first and select its published HTML entry');
+      if (page.missingRequired.length) {
+        const recovery = staticBuildRecovery(launchCwd, page.file);
+        throw new Blocked([{ code: 'static_assets_missing', owner: 'test author',
+          detail: `Unavailable local scripts or stylesheets: ${page.missingRequired.join(', ')}`,
+          action: recovery.action, ...(recovery.command ? { fix: recovery.command } : {}),
+        }]);
+      }
       sourceFiles = page.assets;
     } else sourceFiles = expandSources(launchCwd, config.app.sources ?? defaultSourceGlobs(), extraSkip);
     identity = sourceIdentityDigest(launchCwd, sourceFiles);

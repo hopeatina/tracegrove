@@ -48,7 +48,7 @@ def run_and_verify(root, binary, *selection):
     }
 
 
-def replay(row, options):
+def checkout_source(row, options):
     name = row["repo"].replace("/", "--")
     work = options.work / name
     work.mkdir()  # Refuse to reuse or overwrite an existing checkout.
@@ -58,7 +58,13 @@ def replay(row, options):
     execute(["git", "init", "-q"], checkout)
     execute(["git", "fetch", "--quiet", "--depth=1", repository, row["commit"]], checkout)
     execute(["git", "checkout", "-q", "--detach", "FETCH_HEAD"], checkout)
-    assert execute(["git", "rev-parse", "HEAD"], checkout).stdout.strip() == row["commit"]
+    if execute(["git", "rev-parse", "HEAD"], checkout).stdout.strip() != row["commit"]:
+        raise ValueError(f"checkout mismatch in {name}")
+    return work, checkout
+
+
+def prepare(row, options):
+    work, checkout = checkout_source(row, options)
     build_root = checkout / row.get("buildDir", ".")
     for index, command in enumerate(row.get("build", [])):
         build = execute(command, build_root, timeout=600, check=False)
@@ -117,6 +123,11 @@ def replay(row, options):
         if any("browser" in s for s in steps):
             flow["browser"] = {"allowPaths": ["/"], "allowMethods": ["GET", "HEAD"] if "page" in row else ["GET", "HEAD", "POST"], "maxActions": 300}
         write(flow_dir / "workflow.flow.yaml", flow)
+    return work, checkout, root, result
+
+
+def replay(row, options):
+    work, checkout, root, result = prepare(row, options)
     result["healthy"] = run_and_verify(root, options.cli)
     if "page" in row:
         page = root / row["page"]

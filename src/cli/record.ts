@@ -6,6 +6,7 @@ import { stringify } from 'yaml';
 import { chromium } from 'playwright';
 import { z } from 'zod';
 import { Blocked } from '../core/errors.ts';
+import { DocumentTitleReader } from '../adapters/browser/documentTitle.ts';
 import { browserLocator } from '../adapters/browser/locator.ts';
 import { BrowserCommand } from '../protocol/schemas/browser.ts';
 import { caseIdFor, loadAuthoringConfig } from '../authoring/compile.ts';
@@ -118,7 +119,8 @@ export async function recordFlow(input: { config: string; url: string; name: str
       });
       await page.addInitScript(installCapture);
     }
-    await page.goto(url.href);
+    const titles = new DocumentTitleReader();
+    titles.navigate(await page.goto(url.href));
     append({ browser: { kind: 'navigate', path: url.pathname } });
     const lines = input.lines ?? createInterface({ input: process.stdin, terminal: false });
     try {
@@ -146,7 +148,7 @@ export async function recordFlow(input: { config: string; url: string; name: str
         const read = z.object({ browser: BrowserCommand, expect: z.object({ text: z.string() }) }).strict().safeParse(msg);
         if (read.success && read.data.browser.kind === 'read') {
           if (read.data.browser.target.by === 'document') {
-            if (await page.title() !== read.data.expect.text) stop('Observed title differs');
+            if (await titles.read(page, read.data.browser.target.name) !== read.data.expect.text) stop('Observed title differs');
             append({ browser: read.data.browser, expect: read.data.expect }); continue;
           }
           const el = browserLocator(page, read.data.browser.target);
@@ -161,10 +163,10 @@ export async function recordFlow(input: { config: string; url: string; name: str
           if (c.kind === 'navigate') {
             const to = new URL(c.path, url.origin);
             if (to.origin !== url.origin || to.search || to.hash) stop('Use a path on the same app');
-            await page.goto(to.href);
+            titles.navigate(await page.goto(to.href));
           } else {
             if (c.kind === 'read' && c.target.by === 'document') {
-              append({ browser: c, expect: { text: await page.title() } }); continue;
+              append({ browser: c, expect: { text: await titles.read(page, c.target.name) } }); continue;
             }
             if (c.target.by === 'document') stop('Document title is read-only');
             const el = browserLocator(page, c.target);

@@ -2,6 +2,7 @@ import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterTypes } from 'parse5';
 import { Blocked } from '../core/errors.ts';
+import { htmlTitle } from '../adapters/browser/documentTitle.ts';
 import { publicAsset } from '../hosts/staticSite.ts';
 import { MAX_SOURCE_FILES } from './sources.ts';
 
@@ -29,6 +30,9 @@ export function staticPage(rootDir: string, entry: string, extraAssets: string[]
   const missingRequired = new Set<string>();
   const externalOrigins = new Set<string>();
   let title = '';
+  const titleScripts = new Set<string>();
+  const writesTitle = /\bdocument\s*(?:\.\s*title|\[\s*["']title["']\s*\])\s*(?:\+?=(?!=|>))/;
+  let inlineTitleWrite = false;
   const add = (value: string, base: string, required = false) => {
     if (!value.trim() || value.startsWith('#')) return;
     try {
@@ -38,8 +42,15 @@ export function staticPage(rootDir: string, entry: string, extraAssets: string[]
         return;
       }
       const path = decodeURIComponent(url.pathname).slice(1);
-      if (!publicAsset(path)) return;
-      if (regularAsset(root, path)) assets.add(path); else { missing.add(path); if (required) missingRequired.add(path); }
+      if (!publicAsset(path)) {
+        if (required) {
+          const unavailable = url.pathname.slice(1) || '/';
+          missing.add(unavailable); missingRequired.add(unavailable);
+        }
+        return;
+      }
+      if (regularAsset(root, path)) { assets.add(path); return path; }
+      missing.add(path); if (required) missingRequired.add(path);
     } catch { /* Not a local asset URL. */ }
   };
   for (const asset of assets) {
@@ -51,6 +62,7 @@ export function staticPage(rootDir: string, entry: string, extraAssets: string[]
     if (/\.css$/i.test(asset)) { css(readFileSync(resolve(root, asset), 'utf8'), base); continue; }
     if (!/\.html?$/i.test(asset)) continue;
     const doc = parse(readFileSync(resolve(root, asset), 'utf8'));
+    if (asset === file) title = htmlTitle(doc);
     const elements: DefaultTreeAdapterTypes.Element[] = [];
     function visit(node: DefaultTreeAdapterTypes.Node) {
       if ('tagName' in node) elements.push(node);
@@ -63,12 +75,23 @@ export function staticPage(rootDir: string, entry: string, extraAssets: string[]
     let docBase = base;
     try { if (baseEl) docBase = new URL(attr(baseEl, 'href')!, base).href; } catch { /* Browser falls back to document URL. */ }
     for (const el of elements) {
-      if (el.tagName === 'title' && asset === file && !title) title = text(el).trim().replace(/[\t\n\f\r ]+/g, ' ');
-      for (const name of ['src', 'poster', 'hx-get', 'data-hx-get']) { const value = attr(el, name); if (value) add(value, docBase, name === 'src' && el.tagName === 'script'); }
+      const entryScript = asset === file && el.tagName === 'script'
+        && /^(?:|module|(?:text|application)\/(?:java|ecma)script)$/i.test((attr(el, 'type') ?? '').trim());
+      if (entryScript && !attr(el, 'src') && writesTitle.test(text(el))) inlineTitleWrite = true;
+      for (const name of ['src', 'poster', 'hx-get', 'data-hx-get']) {
+        const value = attr(el, name);
+        if (!value) continue;
+        const local = add(value, docBase, name === 'src' && el.tagName === 'script');
+        if (local && name === 'src' && entryScript) titleScripts.add(local);
+      }
       if (el.tagName === 'link' && /stylesheet|icon|preload/i.test(attr(el, 'rel') ?? '')) add(attr(el, 'href') ?? '', docBase, /(?:^|\s)stylesheet(?:\s|$)/i.test(attr(el, 'rel') ?? ''));
       if (el.tagName === 'style') css(text(el), docBase);
       if (attr(el, 'style')) css(attr(el, 'style')!, docBase);
     }
   }
-  return { file, title, assets: [...assets].sort(), missing: [...missing].sort(), missingRequired: [...missingRequired].sort(), externalOrigins: [...externalOrigins].sort() };
+  // Detection and compilation also use the asset manifest. Read script bodies only
+  // if init needs to decide what a newly generated title assertion can rely on.
+  const hasScriptedTitle = () => inlineTitleWrite || [...titleScripts].some(script =>
+    writesTitle.test(readFileSync(resolve(root, script), 'utf8')));
+  return { file, title, hasScriptedTitle, assets: [...assets].sort(), missing: [...missing].sort(), missingRequired: [...missingRequired].sort(), externalOrigins: [...externalOrigins].sort() };
 }

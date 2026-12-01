@@ -28,7 +28,7 @@ const blockedReasons: Partial<Record<Reason['code'], Reason>> = {
   unknown_profile: reason('unknown_profile', 'The selected profile is not available.', config),
   launch_executable_missing: reason('launch_executable_missing', 'The application interpreter is unavailable.', interpreter),
   application_runtime_unrecognized: reason('application_runtime_unrecognized', 'The configured executable did not identify a supported interpreter.', interpreter),
-  static_assets_missing: reason('static_assets_missing', 'The page references a missing local script or stylesheet.', 'Build the site and select its published HTML entry. Run tracegrove check for the missing paths.'),
+  static_assets_missing: reason('static_assets_missing', 'The page needs a local script or stylesheet that cannot be served.', 'Build the site and select its published HTML entry. Run tracegrove check for the missing paths.'),
   too_many_source_files: reason('too_many_source_files', 'The source selection exceeds the 256-file evidence limit.', 'Narrow app.sources or select a bundled build.'),
   command_adapter_unqualified: reason('command_adapter_unqualified', 'The command adapter is not qualified.', 'Select a matching Node, FastAPI, Flask, Django or static preset.'),
   run_not_found: reason('run_not_found', 'The selected run is unavailable.', 'Select an existing run or execute an authorized test first.'),
@@ -56,6 +56,12 @@ export function cliErrorReport(error: unknown, command: string | undefined): Cli
     reasons = error.reasons.slice(0, 32).map(item => {
       const base = Object.hasOwn(blockedReasons, item.code) ? blockedReasons[item.code as Reason['code']]! : prerequisite;
       if (base === prerequisite) return base;
+      if (item.code === 'static_assets_missing') {
+        const build = item.fix;
+        const knownBuild = build && ['npm run build', 'pnpm run build', 'yarn run build', 'bun run build', './node_modules/.bin/gulp'].includes(build);
+        return { ...base, fix: 'tracegrove check --json',
+          recovery: knownBuild ? `Run tracegrove check --json for the build directory and dependencies, then run ${build} there.` : base.recovery };
+      }
       const described = describeBlock(item.code);
       const fix = item.fix ?? item.action.match(/(?:runs?|run):\s*(.+)$/)?.[1]?.trim() ?? described.fix;
       return { ...base, ...(Object.hasOwn(BLOCK_CODES, item.code) ? { owner: described.owner } : {}), ...(fix && SAFE_FIX.test(fix) ? { fix } : {}) };

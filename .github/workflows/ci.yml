@@ -40,6 +40,13 @@ jobs:
       - run: npm run verify
       - run: npm run test:conformance
       - run: npm run build
+      - name: Install and exercise the npm release tarball
+        run: node scripts/release-smoke.mjs "$RUNNER_TEMP/npm-package"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package/*.tgz
+          if-no-files-found: error
       - name: README first-use journey and verified cleanup
         id: readme-onboarding
         run: npm run test:onboarding
@@ -167,3 +174,67 @@ jobs:
           name: container-qualification
           path: artifacts/qa/container-*
           if-no-files-found: error
+
+  publish:
+    needs: [verify, containers]
+    if: >-
+      ${{ !cancelled() && needs.verify.result == 'success' &&
+          (needs.containers.result == 'success' || needs.containers.result == 'skipped') &&
+          github.event_name == 'push' && github.ref == 'refs/heads/codex/bootstrap' &&
+          startsWith(github.event.head_commit.message, 'Release tracegrove@') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Retrieve the tarball produced by this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name npm-package --dir "$RUNNER_TEMP/npm-package"
+      - name: Attach the tested tarball to a versioned GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          title=${RELEASE_MESSAGE%%$'\n'*}
+          if [[ "$title" != "Release tracegrove@$version" && "$title" != "Release tracegrove@$version "* ]]; then
+            echo "Release title and package version differ."
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "tracegrove-$version.tgz" --dir "$RUNNER_TEMP/existing-release"
+            cmp "$archive" "$RUNNER_TEMP/existing-release/tracegrove-$version.tgz"
+          else
+            gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "TraceGrove $version" --generate-notes
+          fi
+      - run: npm install --global npm@11.19.1
+      - name: Publish the verified tarball and confirm the public latest tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          archive="$RUNNER_TEMP/npm-package/tracegrove-$version.tgz"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          if [ "$(npm view "tracegrove@$version" dist.integrity 2>/dev/null)" != "$integrity" ]; then
+            npm publish "$archive" --provenance --access public --tag latest
+          fi
+          for attempt in {1..8}; do
+            if [ "$(npm view tracegrove@latest dist.integrity --prefer-online)" = "$integrity" ]; then
+              echo "Verified tracegrove@$version at latest with integrity $integrity"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
