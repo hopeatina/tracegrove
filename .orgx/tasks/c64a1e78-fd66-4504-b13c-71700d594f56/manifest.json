@@ -1,0 +1,221 @@
+{
+  "taskId": "c64a1e78-fd66-4504-b13c-71700d594f56",
+  "sessionId": "a57c480c-b884-469e-aa9d-3ef0354c697d",
+  "runnerType": "code",
+  "provider": "e2b",
+  "startedAt": "2026-12-28T05:03:10.531+00:00",
+  "endedAt": "2026-12-28T05:03:43.906+00:00",
+  "status": "stopped",
+  "artifacts": [
+    {
+      "type": "manifest",
+      "path": ".orgx/tasks/c64a1e78-fd66-4504-b13c-71700d594f56/manifest.json",
+      "bytes": 29351
+    }
+  ],
+  "events": [
+    {
+      "kind": "status",
+      "timestamp": "2026-12-28T05:03:22.136388+00:00",
+      "payload": {
+        "note": "Connected MCP connectors seeded for run (claude/codex/cursor/opencode/pi/deepseek_harness)",
+        "servers": [
+          "orgx",
+          "sentry-integration",
+          "instantly-integration",
+          "posthog-integration",
+          "github-integration",
+          "stripe-integration",
+          "notion-integration",
+          "supabase-integration"
+        ],
+        "brokered": false
+      }
+    },
+    {
+      "kind": "status",
+      "timestamp": "2026-12-28T05:03:22.405667+00:00",
+      "payload": {
+        "note": "Sandbox ready",
+        "budget": {
+          "name": "Copilot",
+          "maxExecs": 20,
+          "maxRuntimeSec": 900
+        },
+        "policy": {
+          "reason": "default-allow",
+          "verdict": "allow"
+        }
+      }
+    },
+    {
+      "kind": "metadata",
+      "timestamp": "2026-12-28T05:03:22.443349+00:00",
+      "payload": {
+        "metadata": {
+          "runId": "c5c27bca-26c7-491d-9e5c-af3de9d8e768",
+          "policy": {
+            "reason": "default-allow",
+            "verdict": "allow",
+            "metadata": {
+              "budgets": [],
+              "contract": {
+                "id": "d87eca35-e423-48d7-a58b-ec050702b66b",
+                "version": "v1",
+                "agentType": "tooler",
+                "tokensRequested": 600000,
+                "toolCallsRequested": 50,
+                "requestedDurationSeconds": 900
+              },
+              "agentKind": "developer",
+              "projectIds": [
+                "855f11a2-3bff-44d8-80a0-eef58a45b790",
+                "07bc6dfe-2885-5540-bb62-fdf4a96a353f"
+              ],
+              "denyReasons": [],
+              "initiativeId": "07bc6dfe-2885-5540-bb62-fdf4a96a353f",
+              "escalateReasons": [],
+              "dispatchStrategy": "trigger"
+            }
+          },
+          "agentId": "engineering-agent",
+          "uploads": 0,
+          "execCount": 0,
+          "projectId": "855f11a2-3bff-44d8-80a0-eef58a45b790",
+          "runtimeMs": 0,
+          "agentDomain": "engineering",
+          "stdoutBytes": 0,
+          "workspaceId": "7af01a51-49b1-47d8-98b9-91a198debca8",
+          "initiativeId": "07bc6dfe-2885-5540-bb62-fdf4a96a353f",
+          "autonomyBudget": {
+            "id": "982f5b2f-e264-46ef-aff2-72181c36b59d",
+            "name": "Copilot",
+            "limits": {
+              "allowQa": true,
+              "maxExecs": 20,
+              "maxUploads": 20,
+              "maxRuntimeSec": 900,
+              "deniedCommands": [
+                "rm -rf\\s+/(?!tmp)",
+                "\\bsudo\\b",
+                "\\biptables\\b"
+              ],
+              "maxStdoutBytes": 1000000,
+              "allowedCommands": [
+                "^git\\s+(clone|fetch|checkout|status|commit|diff)",
+                "^(pnpm|npm|yarn)\\s+(install|run\\s+(lint|test|build|e2e|qa))",
+                "^(pnpm|npx)\\s+exec\\s+playwright",
+                "^npx\\s+playwright\\s+test",
+                "^rg\\b",
+                "^node\\s+scripts/.*\\.js$",
+                "^bash\\s+scripts/.*\\.sh$",
+                "^(claude|codex|cursor-agent)\\b",
+                "^(opencode|dsh|pi)(?:\\s|$)"
+              ]
+            },
+            "description": "Default level for OrgX sandboxes. Supports unit tests and QA dry runs."
+          },
+          "prHandoffProtocol": "orgx.sandbox-pr-handoff.v1"
+        }
+      }
+    },
+    {
+      "kind": "exec_started",
+      "timestamp": "2026-12-28T05:03:22.521142+00:00",
+      "payload": {
+        "cwd": null,
+        "execId": "7739432e-c13d-416b-80c2-aeb70af9f297",
+        "command": "claude -p '## Your Assignment\n\n**Goal:** In the GitHub repository hopeatina/tracegrove, add one new file at docs/coding-run-check.md. It has the heading \"Coding run check\" and one sentence: \"This file was added by an OrgX coding run to check that a task can go from request to pull request.\" Change nothing else. Open a pull request with that one file. Do not merge it.\n\nContext: Live test of OrgX sending an engineering task to a coding tool. In the workspace'\\''s connected repository, add one new file, docs/coding-run-check.md, holding the heading \"Coding run check\" and one sentence: \"OrgX opened this pull request to confirm that engineering tasks reach a coding tool.\" Change no other file. Open a pull request and do not merge it.\n**Mode:** execute\n\n## Initiative Context\n**Initiative:** Operating cadence: fix the front door\n**Overall Goal:** The one active growth initiative. Scored every Monday on eight numbers (runs completed/day, ChatGPT/API run success, signup to workspace within 7d, first run within 7d, first decision cleared, paying accounts, non-user proof room views, public posts with a number). Health numbers red = nothing else happens. Plan doc: https://claude.ai/artifact/72DyuwHXVg7mRdLwuzzX7p. Supersedes the Weekly Distribution Rhythm and 90-Day Growth drafts.\n**Status:** active\n\n## Your Hierarchy Binding\nThis run is bound to an existing part of the initiative. Save artifacts and report progress against these IDs — do not create a parallel structure or block for missing context:\n- **Workstream:** `ae1e8c66-92c0-4aa8-9c08-e8e968828ff2`\n- **Milestone:** `bbe0da71-6d10-4283-af11-c32b0dff75db`\n- **Task:** `84e89b6c-cccc-4d63-b6a4-837a7b862d95` — Add a one-sentence note file to test coding runs\n\n## What Is Known About This Workspace\n- **What we sell:** OrgX checks agent work against your bar before it reaches you, and gives a receipt for every check.\n- **Who buys it:** Agencies running client work with agents first, then engineering leads, then solo operators.\n- **Proof we can cite:** No outside paying customers yet. Cite the AfroTech 2026 live room and our own receipts. Never invent customer numbers.\n- **How we sound:** Short plain sentences, no hype. The pain: \"You still check everything your agents hand you.\" The verbs: Teach, Check, Approve, Prove.\n\n**On file** (most common kinds among the last 1000 artifacts): eng.pull_request 115, sales.document 107, sales.strategy 81, ops.document 54, eng.document 43, product.document 35, design.audit 34, orchestration.next_initiative 26.\nFetch what you need by searching the workspace two or three plain words at a time. Do not ask a person for anything that is on file.\n\n## Working Notes\nNo earlier run has left notes on this initiative.\nBefore you stop, save what the next run should know (what you decided and why, what you tried that did not work, what is still open) with `console.save_artifact`, `artifact_type: \"working_notes\"`, `draft: true`, one page at most. Notes are not your deliverable and are not judged.\n\n## Your Domain Map\nThere is no engineering map of this workspace yet. You are writing the first one, and a person approves it before any other run relies on it.\nIf this run learned something about the workspace that the next engineering task would otherwise find out again (who and what exists, what worked, what did not, what is still unknown), save the whole map again with what you learned folded in: `console.save_artifact`, `artifact_type: \"engineering.domain_map\"`, one page at most, each line with where it came from. Learned nothing new: leave it. The map is not your deliverable and is not judged.\n\n## What you can reach outside OrgX\nYou can act through these now:\n- **GitHub**: `ci.status`, `ci.trigger`, `code.generate_patch`, `code.search` and 3 more. Connected repositories: hopeatina/chaos-riders-launch, hopeatina/orgx, hopeatina/orgx-wizard, hopeatina/tracegrove. Name one in every call with `repoUrl`\nNot connected:\n- **Browser**: Inspect public pages, perform QA, and gather web evidence.\n- **Slack**: Post updates, read threads, and request approvals in channels.\nIf the task needs access you do not have: do everything that does not need it, save the result as a draft that is ready to act on (for a message: one named recipient, how to reach them, the exact text), and put one line in your result starting `Needs access:` naming what is missing and what it would let you do. The owner is asked to connect it. Never say something was sent, posted or published unless a tool call did it and returned success.\n\n## Brand Context\n**Brand:** Operating cadence: fix the front door\n**Guidelines:** No brand record is on file for this work. Search the workspace for brand, voice and audience artifacts before producing visuals, and state any assumption you make; avoid generic stock styling.\n\n## Why You Were Chosen\nBest fit for engineering.\n\n**Recommended Approach:** Execute the task and save final outputs as artifacts.\n\n## Your Workflow\n\n**Mode: EXECUTE** - Full execution with artifacts.\n\n1. **Review** the context above\n2. **Gather** additional context if needed (`context.get_artifact`, `context.search_artifacts`)\n3. **Use the existing hierarchy as canonical** for this run; do not add milestones/tasks during execution\n4. **Report a plan revision** if required scope is genuinely missing; do not silently expand the work graph\n5. **Execute** tasks, using required tools\n6. **Save** all outputs as artifacts\n7. **Signal convergence** if applicable\n8. **Update workstream status** when complete\n9. **Emit a structured blocker** only if the work cannot be produced without something from the owner\n   Open a structured blocker with one line: \"Needs: <fact|access|tool|action|approval> - <the one thing you need from the owner, as a question or request they can answer in a sentence>\". fact = something only they know; access = an account or connection; tool = you have no tool for a step; action = a step only they can do; approval = their go-ahead. For missing information, check applicable answers and source references in the brief first. If a safe read could resolve it, try one narrow lookup with a permitted tool. Use another distinct permitted source when the run’s autonomy and remaining time, calls and spend allow it. Retry a transient read only while there is budget and a reason to expect progress. Ask immediately for missing access, a required human action or approval, or when the customer or account cannot be identified safely. Say what you tried and attach your best partial work. A supplied answer goes into the task brief for the worker to use.\n\n## Organizational learning context\n\nThe following evidence-backed instructions are part of this task. Apply them and do not silently ignore them.\n\n### Failure guardrails\n\n- [failure-guardrail:f0eb15af-fd3f-4790-b18d-51cd3c43a10d] The common thread is attempting GitHub or AWS operations without first confirming the required integration, credentials, and permissions are available; the GitHub sign-in was missing or expired, and the AWS check was read-only. Avoid assuming these capabilities exist or retrying unauthenticated repository operations—verify access up front and stop with a clear blocker when it’s unavailable.\n\n- [failure-guardrail:bea8a986-c203-4451-9296-03c85ef9e4a9] The common thread is that the agent assumes external-service capabilities are available without verifying credentials or permissions: GitHub access is missing or expired, and the AWS/GitHub check is explicitly read-only. Avoid starting or retrying repository writes and dependent operations before confirming valid authentication and required permissions; the undefined `.create` error also suggests proceeding without validating that the required client or resource exists.\n\n- [failure-guardrail:fd4bacdc-3219-40eb-b44a-f1eb168975c4] The common thread is acting as though GitHub/AWS integrations are available and writable without verifying credentials, permissions, or tool availability first; the failures show missing or expired GitHub auth, read-only access, and an unavailable `create` method. Avoid initiating GitHub operations or calling integration methods until access and capabilities are confirmed, and stop with a clear access\n\n- [failure-guardrail:8b6e53ea-a28c-473b-b9cb-e21925b61904] The common thread is an unchecked assumption that GitHub or other integration capabilities are available: credentials are missing or expired, operations require authentication, and one integration call targets an undefined method; another run is explicitly blocked by read-only limits. Avoid attempting GitHub or AWS actions before verifying the available tools, credentials\n\n- [failure-guardrail:26e1e343-f2e9-437d-b5f9-4b80e856e13d] The common pattern is attempting external GitHub/AWS operations without usable credentials or an available, authorized client: HTTPS Git access prompts for missing authentication, a `.create` call targets an undefined method, and the check exceeds read-only permissions. Avoid assuming network access, credentials, or write-capable APIs exist; verify the available tools and permissions first, and stop or report the limitation instead of retrying the blocked action.\n\n## How this work is delivered\nLeave your finished changes in the working tree. Do not commit, push or open a pull request yourself.\nWhen you finish, OrgX commits every changed file, pushes a branch and opens the pull request the task asks for.\nRemove any temporary file you made, and report the task as done when the changes are complete.' --model 'claude-sonnet-5-5' --mcp-config ../.orgx/mcp-config.json --dangerously-skip-permissions --output-format json --max-budget-usd 2.0000 --json-schema '{\"type\":\"object\",\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"done\",\"partial\",\"blocked\"],\"description\":\"done only when everything asked for is finished.\"},\"summary\":{\"type\":\"string\",\"description\":\"What changed, in one or two sentences.\"},\"checks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Each check that was run and its result, including failures. Empty when none was run.\"},\"remaining\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"What is unfinished, unverified or blocked, and why.\"}},\"required\":[\"status\",\"summary\",\"checks\",\"remaining\"],\"additionalProperties\":false}' --agents '{\"orgx-reviewer\":{\"description\":\"Reads a finished change once, before it is handed over, and reports defects.\",\"prompt\":\"Review the uncommitted change in this repository against the task you are given. Read the diff and the code around it. Run read-only commands and the tests that cover it. Report only defects you can show: the file and line, what goes wrong, and how to reproduce it. Do not edit files. Do not report style. If you find nothing, say so.\",\"tools\":[\"Read\",\"Grep\",\"Glob\",\"Bash\"]}}' --append-system-prompt 'Before you finish a change that alters behaviour, start the orgx-reviewer agent once. Give it the task as you received it, not your own view of the result. Fix the defects it can show, then finish. Skip it for documentation, comments or a trivial edit.'"
+      }
+    },
+    {
+      "kind": "stdout",
+      "timestamp": "2026-12-28T05:03:43.095394+00:00",
+      "payload": {
+        "chunk": "{\"duration_api_ms\":7789,\"stop_reason\":\"tool_use\",\"session_id\":\"f494c241-b536-4868-8239-4328ea8d1271\",\"total_cost_usd\":0.0993961,\"usage\":{\"input_tokens\":6,\"cache_creation_input_tokens\":34359,\"cache_read_input_tokens\":67966,\"output_tokens\":669,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":34359},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":422,\"cache_read_input_tokens\":34115,\"cache_creation_input_tokens\":244,\"cache_creation\":{\"ephemeral_5m_input_tokens\":244,\"ephemeral_1h_input_tokens\":0},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":6,\"outputTokens\":669,\"cacheReadInputTokens\":67966,\"cacheCreationInputTokens\":34359,\"webSearchRequests\":0,\"costUSD\":0.0993961,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":34359,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":4,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"status\\\":\\\"done\\\",\\\"summary\\\":\\\"Added docs/coding-run-check.md with the heading \\\\\\\"Coding run check\\\\\\\" and the one sentence from the Goal. I left the change uncommitted in the working tree, as instructed. OrgX will commit it and open the PR.\\\",\\\"checks\\\":[\\\"Confirmed docs/ exists and the working tree was clean before the change\\\",\\\"I did not run the orgx-reviewer agent, because this is a one-line docs file and the instructions say to skip review for those\\\"],\\\"remaining\\\":[\\\"The Goal and the Context give different sentences. I used the Goal's: \\\\\\\"This file was added by an OrgX coding run to check that a task can go from request to pull request.\\\\\\\" The Context's version was \\\\\\\"OrgX opened this pull request to confirm that engineering tasks reach a coding tool.\\\\\\\" Change it if that one was meant.\\\",\\\"I did not save working notes or a domain map. The orgx MCP server needs authorization, so console.save_artifact was unavailable.\\\",\\\"I did not commit, push or open the PR, and the PR will not be merged.\\\"]}\",\"structured_output\":{\"status\":\"done\",\"summary\":\"Added docs/coding-run-check.md with the heading \\\"Coding run check\\\" and the one sentence from the Goal. I left the change uncommitted in the working tree, as instructed. OrgX will commit it and open the PR.\",\"checks\":[\"Confirmed docs/ exists and the working tree was clean before the change\",\"I did not run the orgx-reviewer agent, because this is a one-line docs file and the instructions say to skip review for those\"],\"remaining\":[\"The Goal and the Context give different sentences. I used the Goal's: \\\"This file was added by an OrgX coding run to check that a task can go from request to pull request.\\\" The Context's version was \\\"OrgX opened this pull request to confirm that engineering tasks reach a coding tool.\\\" Change it if that one was meant.\",\"I did not save working notes or a domain map. The orgx MCP server needs authorization, so console.save_artifact was unavailable.\",\"I did not commit, push or open the PR, and the PR will not be merged.\"]},\"ttft_ms\":2688,\"type\":\"result\",\"duration_ms\":8728,\"uuid\":\"b61f61c2-9359-4c94-bded-c5db538df979\",\"ttft_stream_ms\":2306,\"time_to_request_ms\":741,\"first_content_frame_ms\":2306,\"queued_turn_count\":0,\"result_index\":0}\n",
+        "execId": "7739432e-c13d-416b-80c2-aeb70af9f297"
+      }
+    },
+    {
+      "kind": "exec_ended",
+      "timestamp": "2026-12-28T05:03:43.667874+00:00",
+      "payload": {
+        "execId": "7739432e-c13d-416b-80c2-aeb70af9f297",
+        "exitCode": 0,
+        "durationMs": 21089
+      }
+    },
+    {
+      "kind": "metadata",
+      "timestamp": "2026-12-28T05:03:43.821999+00:00",
+      "payload": {
+        "metadata": {
+          "runId": "c5c27bca-26c7-491d-9e5c-af3de9d8e768",
+          "policy": {
+            "reason": "default-allow",
+            "verdict": "allow",
+            "metadata": {
+              "budgets": [],
+              "contract": {
+                "id": "d87eca35-e423-48d7-a58b-ec050702b66b",
+                "version": "v1",
+                "agentType": "tooler",
+                "tokensRequested": 600000,
+                "toolCallsRequested": 50,
+                "requestedDurationSeconds": 900
+              },
+              "agentKind": "developer",
+              "projectIds": [
+                "855f11a2-3bff-44d8-80a0-eef58a45b790",
+                "07bc6dfe-2885-5540-bb62-fdf4a96a353f"
+              ],
+              "denyReasons": [],
+              "initiativeId": "07bc6dfe-2885-5540-bb62-fdf4a96a353f",
+              "escalateReasons": [],
+              "dispatchStrategy": "trigger"
+            }
+          },
+          "agentId": "engineering-agent",
+          "uploads": 0,
+          "execCount": 1,
+          "projectId": "855f11a2-3bff-44d8-80a0-eef58a45b790",
+          "runtimeMs": 21089,
+          "agentDomain": "engineering",
+          "stdoutBytes": 3931,
+          "workspaceId": "7af01a51-49b1-47d8-98b9-91a198debca8",
+          "initiativeId": "07bc6dfe-2885-5540-bb62-fdf4a96a353f",
+          "autonomyBudget": {
+            "id": "982f5b2f-e264-46ef-aff2-72181c36b59d",
+            "name": "Copilot",
+            "limits": {
+              "allowQa": true,
+              "maxExecs": 20,
+              "maxUploads": 20,
+              "maxRuntimeSec": 900,
+              "deniedCommands": [
+                "rm -rf\\s+/(?!tmp)",
+                "\\bsudo\\b",
+                "\\biptables\\b"
+              ],
+              "maxStdoutBytes": 1000000,
+              "allowedCommands": [
+                "^git\\s+(clone|fetch|checkout|status|commit|diff)",
+                "^(pnpm|npm|yarn)\\s+(install|run\\s+(lint|test|build|e2e|qa))",
+                "^(pnpm|npx)\\s+exec\\s+playwright",
+                "^npx\\s+playwright\\s+test",
+                "^rg\\b",
+                "^node\\s+scripts/.*\\.js$",
+                "^bash\\s+scripts/.*\\.sh$",
+                "^(claude|codex|cursor-agent)\\b",
+                "^(opencode|dsh|pi)(?:\\s|$)"
+              ]
+            },
+            "description": "Default level for OrgX sandboxes. Supports unit tests and QA dry runs."
+          },
+          "prHandoffProtocol": "orgx.sandbox-pr-handoff.v1"
+        }
+      }
+    }
+  ],
+  "summary": "## Your Assignment\n\n**Goal:** In the GitHub repository hopeatina/tracegrove, add one new file at docs/coding-run-check.md. It has the heading \"Coding run check\" and one sentence: \"This file was added by an OrgX coding run to check that a task can go from request to pull request.\" Change nothing else. Open a pull request with that one file. Do not merge it.\n\nContext: Live test of OrgX sending an engineering task to a coding tool. In the workspace's connected repository, add one new file, docs/coding-run-check.md, holding the heading \"Coding run check\" and one sentence: \"OrgX opened this pull request to confirm that engineering tasks reach a coding tool.\" Change no other file. Open a pull request and do not merge it.\n**Mode:** execute\n\n## Initiative Context\n**Initiative:** Operating cadence: fix the front door\n**Overall Goal:** The one active growth initiative. Scored every Monday on eight numbers (runs completed/day, ChatGPT/API run success, signup to workspace within 7d, first run within 7d, first decision cleared, paying accounts, non-user proof room views, public posts with a number). Health numbers red = nothing else happens. Plan doc: https://claude.ai/artifact/72DyuwHXVg7mRdLwuzzX7p. Supersedes the Weekly Distribution Rhythm and 90-Day Growth drafts.\n**Status:** active\n\n## Your Hierarchy Binding\nThis run is bound to an existing part of the initiative. Save artifacts and report progress against these IDs — do not create a parallel structure or block for missing context:\n- **Workstream:** `ae1e8c66-92c0-4aa8-9c08-e8e968828ff2`\n- **Milestone:** `bbe0da71-6d10-4283-af11-c32b0dff75db`\n- **Task:** `84e89b6c-cccc-4d63-b6a4-837a7b862d95` — Add a one-sentence note file to test coding runs\n\n## What Is Known About This Workspace\n- **What we sell:** OrgX checks agent work against your bar before it reaches you, and gives a receipt for every check.\n- **Who buys it:** Agencies running client work with agents first, then engineering leads, then solo operators.\n- **Proof we can cite:** No outside paying customers yet. Cite the AfroTech 2026 live room and our own receipts. Never invent customer numbers.\n- **How we sound:** Short plain sentences, no hype. The pain: \"You still check everything your agents hand you.\" The verbs: Teach, Check, Approve, Prove.\n\n**On file** (most common kinds among the last 1000 artifacts): eng.pull_request 115, sales.document 107, sales.strategy 81, ops.document 54, eng.document 43, product.document 35, design.audit 34, orchestration.next_initiative 26.\nFetch what you need by searching the workspace two or three plain words at a time. Do not ask a person for anything that is on file.\n\n## Working Notes\nNo earlier run has left notes on this initiative.\nBefore you stop, save what the next run should know (what you decided and why, what you tried that did not work, what is still open) with `console.save_artifact`, `artifact_type: \"working_notes\"`, `draft: true`, one page at most. Notes are not your deliverable and are not judged.\n\n## Your Domain Map\nThere is no engineering map of this workspace yet. You are writing the first one, and a person approves it before any other run relies on it.\nIf this run learned something about the workspace that the next engineering task would otherwise find out again (who and what exists, what worked, what did not, what is still unknown), save the whole map again with what you learned folded in: `console.save_artifact`, `artifact_type: \"engineering.domain_map\"`, one page at most, each line with where it came from. Learned nothing new: leave it. The map is not your deliverable and is not judged.\n\n## What you can reach outside OrgX\nYou can act through these now:\n- **GitHub**: `ci.status`, `ci.trigger`, `code.generate_patch`, `code.search` and 3 more. Connected repositories: hopeatina/chaos-riders-launch, hopeatina/orgx, hopeatina/orgx-wizard, hopeatina/tracegrove. Name one in every call with `repoUrl`\nNot connected:\n- **Browser**: Inspect public pages, perform QA, and gather web evidence.\n- **Slack**: Post updates, read threads, and request approvals in channels.\nIf the task needs access you do not have: do everything that does not need it, save the result as a draft that is ready to act on (for a message: one named recipient, how to reach them, the exact text), and put one line in your result starting `Needs access:` naming what is missing and what it would let you do. The owner is asked to connect it. Never say something was sent, posted or published unless a tool call did it and returned success.\n\n## Brand Context\n**Brand:** Operating cadence: fix the front door\n**Guidelines:** No brand record is on file for this work. Search the workspace for brand, voice and audience artifacts before producing visuals, and state any assumption you make; avoid generic stock styling.\n\n## Why You Were Chosen\nBest fit for engineering.\n\n**Recommended Approach:** Execute the task and save final outputs as artifacts.\n\n## Your Workflow\n\n**Mode: EXECUTE** - Full execution with artifacts.\n\n1. **Review** the context above\n2. **Gather** additional context if needed (`context.get_artifact`, `context.search_artifacts`)\n3. **Use the existing hierarchy as canonical** for this run; do not add milestones/tasks during execution\n4. **Report a plan revision** if required scope is genuinely missing; do not silently expand the work graph\n5. **Execute** tasks, using required tools\n6. **Save** all outputs as artifacts\n7. **Signal convergence** if applicable\n8. **Update workstream status** when complete\n9. **Emit a structured blocker** only if the work cannot be produced without something from the owner\n   Open a structured blocker with one line: \"Needs: <fact|access|tool|action|approval> - <the one thing you need from the owner, as a question or request they can answer in a sentence>\". fact = something only they know; access = an account or connection; tool = you have no tool for a step; action = a step only they can do; approval = their go-ahead. For missing information, check applicable answers and source references in the brief first. If a safe read could resolve it, try one narrow lookup with a permitted tool. Use another distinct permitted source when the run’s autonomy and remaining time, calls and spend allow it. Retry a transient read only while there is budget and a reason to expect progress. Ask immediately for missing access, a required human action or approval, or when the customer or account cannot be identified safely. Say what you tried and attach your best partial work. A supplied answer goes into the task brief for the worker to use.\n\n## Organizational learning context\n\nThe following evidence-backed instructions are part of this task. Apply them and do not silently ignore them.\n\n### Failure guardrails\n\n- [failure-guardrail:f0eb15af-fd3f-4790-b18d-51cd3c43a10d] The common thread is attempting GitHub or AWS operations without first confirming the required integration, credentials, and permissions are available; the GitHub sign-in was missing or expired, and the AWS check was read-only. Avoid assuming these capabilities exist or retrying unauthenticated repository operations—verify access up front and stop with a clear blocker when it’s unavailable.\n\n- [failure-guardrail:bea8a986-c203-4451-9296-03c85ef9e4a9] The common thread is that the agent assumes external-service capabilities are available without verifying credentials or permissions: GitHub access is missing or expired, and the AWS/GitHub check is explicitly read-only. Avoid starting or retrying repository writes and dependent operations before confirming valid authentication and required permissions; the undefined `.create` error also suggests proceeding without validating that the required client or resource exists.\n\n- [failure-guardrail:fd4bacdc-3219-40eb-b44a-f1eb168975c4] The common thread is acting as though GitHub/AWS integrations are available and writable without verifying credentials, permissions, or tool availability first; the failures show missing or expired GitHub auth, read-only access, and an unavailable `create` method. Avoid initiating GitHub operations or calling integration methods until access and capabilities are confirmed, and stop with a clear access\n\n- [failure-guardrail:8b6e53ea-a28c-473b-b9cb-e21925b61904] The common thread is an unchecked assumption that GitHub or other integration capabilities are available: credentials are missing or expired, operations require authentication, and one integration call targets an undefined method; another run is explicitly blocked by read-only limits. Avoid attempting GitHub or AWS actions before verifying the available tools, credentials\n\n- [failure-guardrail:26e1e343-f2e9-437d-b5f9-4b80e856e13d] The common pattern is attempting external GitHub/AWS operations without usable credentials or an available, authorized client: HTTPS Git access prompts for missing authentication, a `.create` call targets an undefined method, and the check exceeds read-only permissions. Avoid assuming network access, credentials, or write-capable APIs exist; verify the available tools and permissions first, and stop or report the limitation instead of retrying the blocked action."
+}
