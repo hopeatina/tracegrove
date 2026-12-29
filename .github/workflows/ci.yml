@@ -11,9 +11,14 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  verify:
-    # The repository variable CI_RUNNER (a JSON label list, e.g. ["tracegrove-mini","linux-arm64"]) moves this job
-    # to a self-hosted runner; unset, it runs hosted. Fork pull requests always run hosted.
+  tests:
+    # The full suite, shared evenly over three machines by vitest.config.ts. `verify` below passes only if every share does.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    # The repository variable CI_RUNNER (a JSON label list, e.g. ["tracegrove-mini","linux-arm64"]) moves these jobs
+    # to a self-hosted runner; unset, they run hosted. Fork pull requests always run hosted.
     # Setup: docs/self-hosted-runner.md
     runs-on: ${{ (vars.CI_RUNNER != '' && github.event.pull_request.head.repo.fork != true) && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest' }}
     timeout-minutes: 25
@@ -37,7 +42,32 @@ jobs:
         run: |
           if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then npx --no-install playwright install chromium
           else npx --no-install playwright install --with-deps chromium; fi
-      - run: npm run verify
+      - run: npm test -- --shard=${{ matrix.shard }}/3
+  package:
+    runs-on: ${{ (vars.CI_RUNNER != '' && github.event.pull_request.head.repo.fork != true) && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Python samples (FastAPI, Django)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r src/samples/fastapi-notes/requirements.txt -r src/samples/django-notes/requirements.txt
+          echo "TRACEGROVE_PYTHON=$RUNNER_TEMP/venv/bin/python" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Install pinned Chromium and system dependencies for real UI tests
+        # The self-hosted VM has Chromium's system libraries preinstalled and its runner user has no sudo.
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then npx --no-install playwright install chromium
+          else npx --no-install playwright install --with-deps chromium; fi
+      - run: npm run typecheck
+      - run: npm run schema:check
       - run: npm run test:conformance
       - run: npm run build
       - name: Install and exercise the npm release tarball
@@ -151,6 +181,16 @@ jobs:
           name: evidence-bundle
           path: ${{ runner.temp }}/out/bundle
           if-no-files-found: ignore
+  verify:
+    needs: [tests, package]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every share of the tests and the package checks passed
+        env:
+          RESULTS: ${{ needs.tests.result }} ${{ needs.package.result }}
+        run: test "$RESULTS" = "success success"
   containers:
     # Docker lanes stay on a hosted runner when verify runs self-hosted (the shared VM's Docker belongs to other jobs).
     if: vars.CI_RUNNER != '' && github.event.pull_request.head.repo.fork != true
