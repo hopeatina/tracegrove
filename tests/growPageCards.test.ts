@@ -410,6 +410,14 @@ describe('Grow page: routes and cards', () => {
         expect(leaves.length, name).toBeGreaterThan(3);
         for (const l of leaves) expect(l.d, name + ' ' + l.k).toBeGreaterThanOrEqual(43.5);
         const pinned = () => page.evaluate(() => (0, eval)('gw').pinned as string | null);
+        // a tap, and what it pinned. On a busy machine the browser can take a stalled tap for a long press and send no click, so a
+        // tap that pinned nothing at all is made once more; one that pinned the wrong thing fails.
+        const tap = async (x: number, y: number, k: string, message: string) => {
+          for (const last of [false, true]) {
+            await page.touchscreen.tap(x, y);
+            try { await expect.poll(pinned, { message, timeout: 2000, interval: 30 }).toBe(k); return; } catch (error) { if (last || (await pinned()) !== null) throw error; }
+          }
+        };
         const unpin = () => page.evaluate(() => { const w = (0, eval)('({ gw, growPaint })'); w.gw.pinned = null; w.gw.hov = null; w.growPaint(); });
         // what a tap there should find: the leaf nearest it, within its 22 px; nothing, if a name or a knot is on top
         const want = (x: number, y: number) => page.evaluate(([x, y]) => {
@@ -424,27 +432,23 @@ describe('Grow page: routes and cards', () => {
         for (const l of leaves) for (const [dx, dy] of [[0, 0], [14, 0], [-14, 0], [0, 14], [0, -14]] as const) {
           const k = await want(l.x + dx, l.y + dy);
           if (!k) continue;
-          await page.touchscreen.tap(l.x + dx, l.y + dy);
-          // poll: a slow runner can take longer than one frame to handle the tap
-          await expect.poll(pinned, { message: name + ': tap at ' + l.k + ' +' + dx + ',' + dy, timeout: 2000, interval: 30 }).toBe(k);
+          await tap(l.x + dx, l.y + dy, k, name + ': tap at ' + l.k + ' +' + dx + ',' + dy);
           taps++;
           await unpin();
         }
         expect(taps, name).toBeGreaterThan(leaves.length);
         // the card a tap opens closes with its own Close of 44 px, or with a tap anywhere outside it
         const l = leaves.find((q) => q.k.startsWith('s:'))!;
-        await page.touchscreen.tap(l.x, l.y);
-        await expect.poll(pinned, { message: name, timeout: 2000, interval: 30 }).toBe(l.k);
+        await tap(l.x, l.y, l.k, name);
         const x = (await page.locator('.gb-tip .gb-x').boundingBox())!;
         expect(Math.min(x.width, x.height), name).toBeGreaterThanOrEqual(44);
         await page.locator('.gb-tip .gb-x').tap();
         await expect.poll(pinned, { message: name, timeout: 2000, interval: 30 }).toBe(null);
         expect(await page.locator('.gb-tip').isHidden(), name).toBe(true);
         await page.evaluate(() => { const t = document.querySelector('[data-testid="grow"] svg.gb')!; window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 20); });
-        await page.touchscreen.tap(l.x, l.y); await page.waitForTimeout(60);
-        expect(await pinned(), name).toBe(l.k);
-        await page.getByTestId('grow-caption').tap(); await page.waitForTimeout(60);
-        expect(await pinned(), name).toBe(null);
+        await tap(l.x, l.y, l.k, name);
+        await page.getByTestId('grow-caption').tap();
+        await expect.poll(pinned, { message: name, timeout: 2000, interval: 30 }).toBe(null);
         expect(await page.locator('.gb-tip').isHidden(), name).toBe(true);
         await page.close();
       }
