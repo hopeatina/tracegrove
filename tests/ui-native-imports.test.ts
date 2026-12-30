@@ -11,6 +11,7 @@ import { listNativeImports, readNativeImport, retainNativeImport } from '../src/
 import { localScope } from '../src/core/corpus.ts';
 import { nativeReportsFixture } from './fixtures/nativeReports.ts';
 import { runCli } from './fixtures/cli.ts';
+import { mochawesomeReport } from './fixtures/mochawesomeReport.ts';
 import { parseArgs } from '../src/cli/arguments.ts';
 
 let f: ReturnType<typeof nativeReportsFixture>, root: string, server: UiServer, browser: Browser, token: string;
@@ -92,6 +93,10 @@ it.each([1440,375])('inspects imports, filters, uses keyboard, downloads and rel
     await page.locator('.nav-tools > summary').focus();await page.keyboard.press('j');expect(await page.locator('[data-native-id][aria-pressed=true]').count()).toBe(1);
     await page.getByRole('combobox',{name:'Report format'}).selectOption('junit_xml');await page.getByLabel('Report file',{exact:true}).setInputFiles(f.xml);
     await page.getByRole('button',{name:'Import report',exact:true}).click();await page.getByText('6 matching observations',{exact:true}).waitFor();
+    const mocha=join(f.root,'mochawesome.json');writeFileSync(mocha,JSON.stringify(mochawesomeReport()));
+    await page.getByRole('combobox',{name:'Report format'}).selectOption('mochawesome_json');await page.getByLabel('Report file',{exact:true}).setInputFiles(mocha);
+    await page.getByRole('button',{name:'Import report',exact:true}).click();await page.getByText('6 matching observations',{exact:true}).waitFor();
+    await page.getByText('mochawesome · 7.1.3 · reported',{exact:true}).waitFor();
     expect(errors).toEqual([]);expect(existsSync(join(root,'.tracegrove/runs'))).toBe(false);
   } finally {await page.close()}
 },30000);

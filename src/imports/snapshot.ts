@@ -8,6 +8,7 @@ import { Conflict } from '../core/errors.ts';
 import { IMPORT_LIMITS, type NativeProjection, type RawAttachment } from './normalize.ts';
 import { normalizePlaywright } from './playwright.ts';
 import { normalizeJunit } from './junit.ts';
+import { normalizeMochawesome } from './mochawesome.ts';
 import { NativeObservationError } from './errors.ts';
 
 const Producer = z.object({ name: z.string().min(1).max(8192), version: z.string().min(1).max(8192) }).strict();
@@ -18,7 +19,8 @@ const BytesOptions = Options.omit({ file: true, artifactRoot: true });
 export type NativeObservationBytesOptions = z.infer<typeof BytesOptions>;
 const CAPTURE = Symbol('captured native report');
 function normalize(bytes: Buffer, format: NativeReportFormat): NativeProjection {
-  return format === 'playwright_json' ? normalizePlaywright(bytes) : normalizeJunit(bytes);
+  if (format === 'playwright_json') return normalizePlaywright(bytes);
+  return format === 'mochawesome_json' ? normalizeMochawesome(bytes) : normalizeJunit(bytes);
 }
 type Captured = { report: ImportedObservations; source: Buffer; artifacts: Map<string, Buffer> };
 function complete(base: NativeProjection, source: Buffer, options: Pick<NativeObservationOptions, 'format' | 'scope' | 'producer'>,

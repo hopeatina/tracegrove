@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { DigestSchema, RefSchema, ScopeSchema } from '../primitives.ts';
 
 const Text = z.string().max(8192), Count = z.number().int().nonnegative().safe();
-export const NativeReportFormat = z.enum(['playwright_json', 'junit_xml']);
+export const NativeReportFormat = z.enum(['playwright_json', 'junit_xml', 'mochawesome_json']);
 export type NativeReportFormat = z.infer<typeof NativeReportFormat>;
 export const NativeObservationErrorCode = z.enum(['native_report_invalid', 'native_archive_invalid', 'native_output_conflict']);
 export type NativeObservationErrorCode = z.infer<typeof NativeObservationErrorCode>;
