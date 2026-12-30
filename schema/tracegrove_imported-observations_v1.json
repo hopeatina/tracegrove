@@ -107,7 +107,8 @@
     "format": {
       "enum": [
         "playwright_json",
-        "junit_xml"
+        "junit_xml",
+        "mochawesome_json"
       ],
       "type": "string"
     },

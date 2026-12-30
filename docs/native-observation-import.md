@@ -1,7 +1,7 @@
 # Import native observations
 
-Keep the application's existing reporter. Tracegrove imports Playwright JSON and
-JUnit XML as foreign observations with captured native bytes and attachment digests.
+Keep the application's existing reporter. Tracegrove imports Playwright JSON,
+Mochawesome JSON and JUnit XML as foreign observations with captured native bytes and attachment digests.
 This starts no test, fetches no network resource and grants no execution authority.
 
 ```sh
@@ -32,7 +32,33 @@ Observation identities bind the native source digest and record position. Copyin
 the same report does not create an independent attempt; different reports cannot
 accidentally share observation identities merely because their row positions match.
 
-Playwright producer/version metadata comes from the report. When producer metadata
+## Mochawesome JSON
+
+Cypress and Mocha users can import the Mochawesome report with
+`--format mochawesome_json` (also the **Mochawesome · JSON** choice on the Imports
+page). Each test becomes one `testcase_summary` observation with its nested suite
+titles, duration and reported file. Mochawesome keeps no retry history, so that
+limitation stays visible as a warning.
+
+| Reported state | Imported outcome |
+| --- | --- |
+| `passed` | `passed` |
+| `failed` | `failed` |
+| `pending`, `skipped` | `skipped` |
+| a failed `before`/`after` hook | `error` |
+| anything else, or no state | `unknown` |
+
+Hooks are not tests: a passing hook is not listed, and a failed hook is an `error`
+observation rather than a failed test. A state that is not recognised is never
+treated as a pass. Error and context details are kept by digest, as in the other
+formats. The `stats` totals (`passes`, `failures`, `pending`, `testsRegistered`) are
+compared with the imported tests, counting failed hooks as failures, and a
+difference adds `reported_totals_mismatch`. The producer version is read from
+`meta.mochawesome.version`; when the report has none it stays unavailable unless you
+declare it. A file without a `stats` object and a `results` array is refused with
+`native_report_invalid`.
+
+Playwright and Mochawesome producer/version metadata comes from the report. When producer metadata
 is unavailable, optionally add both `--producer <name> --producer-version <version>`.
 Those values are labeled `operator_declared`, never authenticated. A declaration
 cannot contradict an available reported Playwright version. Unknown metadata stays

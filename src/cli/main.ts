@@ -236,7 +236,7 @@ Low-level corpus commands (the strict workflow.*/v1 files):
   usage --state-dir <dir>                             inspect every admission at one ledger checkpoint; no recovery
   benchmark --state-dir <dir> --axis runner|model      compare recorded cohorts across all checkpoint admissions
   pools --snapshot <json> [--pool <id>]                inspect recorded persona pool availability; no reservation or credentials
-  import-observations --format playwright_json|junit_xml --input <file> --output <new-dir>|--into <project>
+  import-observations --format playwright_json|junit_xml|mochawesome_json --input <file> --output <new-dir>|--into <project>
        [--artifact-root <owned-dir>]                  capture foreign report bytes and selected attachments; no execution
        [--producer <name> --producer-version <v>]      declare missing producer metadata explicitly
   observations --archive <dir>                        recheck imported bytes and show producer-reported attempts
