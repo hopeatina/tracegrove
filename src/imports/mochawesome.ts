@@ -10,7 +10,7 @@ const Suite = z.object({ title: Text.optional(), file: Text.nullish(), fullFile:
   suites: z.array(z.unknown()).max(20000).default([]) }).passthrough();
 const Report = z.object({ stats: z.object({}).passthrough(), results: z.array(z.unknown()).max(20000),
   meta: z.object({ mochawesome: z.object({ version: z.unknown().optional() }).passthrough().optional() }).passthrough().optional() }).passthrough();
-const STATES = new Map<string, ImportedObservation['outcome']>([['passed', 'passed'], ['failed', 'failed'], ['pending', 'skipped'], ['skipped', 'skipped']]);
+const STATES = new Map<string, ImportedObservation['outcome']>([['passed', 'passed'], ['failed', 'failed'], ['pending', 'passed'], ['skipped', 'skipped']]);
 const present = (value: unknown) => value !== undefined && value !== null && !(typeof value === 'object' && !Object.keys(value as object).length) && value !== '';
 
 /** Mochawesome JSON (Mocha and Cypress). Hooks are not tests: only a failed hook is kept, as an error. */
