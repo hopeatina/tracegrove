@@ -270,11 +270,11 @@ jobs:
           if [ "$(npm view "tracegrove@$version" dist.integrity 2>/dev/null)" != "$integrity" ]; then
             npm publish "$archive" --provenance --access public --tag latest
           fi
-          for attempt in {1..8}; do
+          for attempt in {1..60}; do
             if [ "$(npm view tracegrove@latest dist.integrity --prefer-online)" = "$integrity" ]; then
               echo "Verified tracegrove@$version at latest with integrity $integrity"
               exit 0
             fi
-            sleep 3
+            sleep 4
           done
           exit 1
